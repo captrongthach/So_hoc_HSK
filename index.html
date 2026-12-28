@@ -162,7 +162,7 @@ label.set{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:
 button.tag{border:0;min-height:36px;padding:4px 14px!important;font-size:13px!important}
 button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}button.opt.right{background:var(--okS)}button.opt.wrong{background:var(--badS)}
 .wl .hv{font-weight:400}
-@media(max-width:520px){nav{gap:0;justify-content:space-between}nav a{padding:10px 7px;font-size:14px}}
+@media(max-width:520px){nav{gap:0;justify-content:space-between}nav a{padding:10px 3px;font-size:13px}}
 #quick{display:flex;flex-direction:column;gap:18px}
 #quick .card{padding-top:60px}
 .seg.s3{grid-template-columns:1.15fr 1fr 1fr}.seg a{font-size:15px;padding-inline:4px}.seg a+a{border-left:1px solid var(--line)}
@@ -178,7 +178,9 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
 .mn.l{left:0}.mn.r{right:0}.mn .zh{font-size:21px}.mn .zh b{color:var(--accent)}.mn .hv,.mc .hv{font-size:14px}.mv{font-size:13px;color:var(--muted)}
 .mn.sel{border-color:var(--accent);background:var(--soft)}.mn.right{border-color:var(--ok);background:var(--okS)}.mn.wrong{border-color:var(--bad);background:var(--badS)}
 .mc{left:50%;top:50%;transform:translate(-50%,-50%);width:23%;max-width:110px;min-height:112px;border:2px solid var(--accent);border-radius:20px;padding:6px 2px;font-size:14px}
-@media(max-width:360px){nav a{padding-inline:3px;font-size:13px}}
+@media(max-width:360px){nav a{padding-inline:1px;font-size:12px;letter-spacing:-.2px}}
+#upd{padding-top:12px}#upd .btn{width:100%;max-width:820px;display:block;margin:0 auto}
+#mq{width:100%}.mc .hv{text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -191,11 +193,13 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
   <nav aria-label="Các mục">
     <a href="#hom-nay" data-v="hom-nay">Hôm nay</a>
     <a href="#the-tu" data-v="the-tu">Thẻ từ</a>
+    <a href="#gian-do" data-v="gian-do">Giản đồ</a>
     <a href="#ngu-phap" data-v="ngu-phap">Ngữ pháp</a>
     <a href="#thi-thu" data-v="thi-thu">Thi thử</a>
     <a href="#tien-do" data-v="tien-do">Tiến độ</a>
   </nav>
 </div></header>
+<div id="upd" class="gut" hidden><button class="btn" type="button">Có bản mới, bấm để cập nhật</button></div>
 
 <main class="gut"><div class="in">
 
@@ -215,6 +219,11 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
       <a class="btn ghost" id="goQuick" href="#on-nhanh" style="text-decoration:none;display:inline-flex;align-items:center">Ôn nhanh</a>
     </div>
     <p class="note" id="offNote" hidden></p>
+  </div>
+  <div class="panel">
+    <h2>Giản đồ từ</h2>
+    <p id="mHome" class="muted"></p>
+    <div class="row"><a class="btn" href="#gian-do" style="text-decoration:none">Mở giản đồ</a></div>
   </div>
   <div class="panel">
     <h2>Ngữ pháp</h2>
@@ -263,7 +272,6 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
 
 <section class="view" id="v-gian-do" hidden>
   <h1>Giản đồ từ</h1>
-  <div class="seg s3"><a href="#the-tu">Thẻ đến hạn</a><a href="#on-nhanh">Ôn nhanh</a><a href="#gian-do" aria-current="page">Giản đồ</a></div>
   <div id="mind"></div>
 </section>
 
@@ -314,6 +322,7 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
   </div>
 </section>
 
+<p class="small muted" id="ver" style="text-align:center;padding-top:20px"></p>
 </div></main>
 
 <script>
@@ -332,7 +341,7 @@ const V=[
 ["调查","diàochá","khảo sát, điều tra","我们做了一个调查。"],["丢","diū","mất, đánh rơi","我的钱包丢了。"],["堵车","dǔchē","tắc đường","下班时经常堵车。"],["断","duàn","đứt, gãy","我的铅笔断了。"],["对话","duìhuà","đối thoại","请听下面的对话。"],
 ["发生","fāshēng","xảy ra","昨天发生了什么事？"],["发展","fāzhǎn","phát triển","这个城市发展得很快。"],["法律","fǎlǜ","pháp luật","每个人都要遵守法律。"],["翻译","fānyì","phiên dịch","请帮我翻译这句话。"],["烦恼","fánnǎo","phiền não","别为小事烦恼。"],
 ["方法","fāngfǎ","phương pháp","学习要有好方法。"],["放弃","fàngqì","từ bỏ","不要轻易放弃。"],["放松","fàngsōng","thư giãn","周末好好放松一下。"],["份","fèn","phần (lượng từ)","我要一份报纸。"],["丰富","fēngfù","phong phú","他的经验很丰富。"],
-["否则","fǒuzé","nếu không thì","快走吧，否则会迟到。"],["符合","fúhé","phù hợp","你的条件符合要求。"],["父亲","fùqīn","cha, bố","我父亲是工程师。"],["负责","fùzé","phụ trách","这件事由我负责。"],["复杂","fùzá","phức tạp","这个问题很复杂。"],
+["否则","fǒuzé","nếu không thì","快走吧，否则会迟到。"],["符合","fúhé","đúng với (yêu cầu)","你的条件符合要求。"],["父亲","fùqīn","cha, bố","我父亲是工程师。"],["负责","fùzé","phụ trách","这件事由我负责。"],["复杂","fùzá","phức tạp","这个问题很复杂。"],
 ["改变","gǎibiàn","thay đổi","他改变了主意。"],["干杯","gānbēi","cạn ly","为我们的友谊干杯！"],["感动","gǎndòng","cảm động","这个电影让我很感动。"],["感觉","gǎnjué","cảm giác, cảm thấy","我感觉有点儿冷。"],["感谢","gǎnxiè","cảm ơn","感谢你的帮助。"],
 ["敢","gǎn","dám","我不敢一个人走夜路。"],["刚刚","gānggāng","vừa mới","他刚刚出去。"],["高级","gāojí","cao cấp","这是一家高级饭店。"],["各","gè","mỗi, các","各位朋友，大家好！"],["公里","gōnglǐ","kilômét","这里离机场二十公里。"],
 ["工资","gōngzī","tiền lương","这个月的工资发了。"],["共同","gòngtóng","chung","我们有共同的爱好。"],["购物","gòuwù","mua sắm","她喜欢在网上购物。"],["估计","gūjì","ước chừng","我估计他不来了。"],["鼓励","gǔlì","khích lệ","父母一直鼓励我。"],
@@ -353,7 +362,7 @@ const V=[
 ["目的","mùdì","mục đích","你来中国的目的是什么？"],["耐心","nàixīn","kiên nhẫn","老师对学生很有耐心。"],["难道","nándào","lẽ nào","难道你不知道吗？"],["能力","nénglì","năng lực","他的工作能力很强。"],["骗","piàn","lừa","你别骗我。"],
 ["普遍","pǔbiàn","phổ biến","这种现象很普遍。"],["其次","qícì","tiếp theo, thứ hai là","首先要努力，其次要有方法。"],["千万","qiānwàn","nhất định (phải/đừng)","千万别忘了带护照。"],["轻松","qīngsōng","nhẹ nhàng, thoải mái","这次考试很轻松。"],["情况","qíngkuàng","tình hình","现在情况怎么样？"],
 ["区别","qūbié","khác biệt","这两个词有什么区别？"],["却","què","nhưng, lại","他很努力，成绩却不好。"],["确实","quèshí","quả thực","这个办法确实不错。"],["任何","rènhé","bất kỳ","有任何问题请问我。"],["仍然","réngrán","vẫn","他仍然住在那儿。"],
-["散步","sànbù","đi dạo","吃完饭我们去散步。"],["商量","shāngliang","bàn bạc","这件事我们商量一下。"],["生意","shēngyi","việc buôn bán","最近生意怎么样？"],["失望","shīwàng","thất vọng","别让父母失望。"],["适合","shìhé","phù hợp","这件衣服很适合你。"],
+["散步","sànbù","đi dạo","吃完饭我们去散步。"],["商量","shāngliang","bàn bạc","这件事我们商量一下。"],["生意","shēngyi","việc buôn bán","最近生意怎么样？"],["失望","shīwàng","thất vọng","别让父母失望。"],["适合","shìhé","phù hợp với, hợp với","这件衣服很适合你。"],
 ["收入","shōurù","thu nhập","他的收入比以前高了。"],["熟悉","shúxī","quen thuộc","我对这里很熟悉。"],["顺利","shùnlì","thuận lợi","祝你一路顺利！"],["随便","suíbiàn","tùy ý","你随便坐吧。"],["讨论","tǎolùn","thảo luận","我们正在讨论这个问题。"],
 ["提醒","tíxǐng","nhắc nhở","请提醒我明天开会。"],["推迟","tuīchí","hoãn lại","会议推迟到下周。"],["往往","wǎngwǎng","thường thường","周末这里往往人很多。"],["误会","wùhuì","hiểu lầm","你误会我的意思了。"],["吸引","xīyǐn","thu hút","这本书很吸引人。"],
 ["羡慕","xiànmù","ngưỡng mộ","我很羡慕你。"],["详细","xiángxì","chi tiết","请详细介绍一下。"],["效果","xiàoguǒ","hiệu quả","这种药效果很好。"],["辛苦","xīnkǔ","vất vả","你辛苦了！"],["兴奋","xīngfèn","phấn khởi","孩子们兴奋得睡不着。"],
@@ -1376,32 +1385,412 @@ const HVNEW="chuyên nghiệp|chuyên môn|nhân viên|nhiệm vụ|tác dụng|
 NW.forEach((w,i)=>{V.push(w);HV.push(HVNEW[i])});
 const TOPICS=[["A", "Công việc, tiền bạc"], ["B", "Ăn uống"], ["C", "Đi lại, địa điểm"], ["D", "Học tập, thi cử"], ["E", "Con người, cảm xúc"], ["F", "Nhà cửa, đời sống"], ["G", "Sức khỏe, thể thao"], ["H", "Thiên nhiên, thời tiết"], ["I", "Công nghệ, truyền thông"], ["K", "Xã hội, văn hóa"], ["L", "Từ nối, phó từ, đại từ"], ["M", "Hành động, tính chất, số lượng"]];
 const TP="EACDLEHDLEDDDLLMMDCLBMMECELACFDDFEALFLCCLEECCKMCMDMKKDEDMEBMLMEADMBEEEELMLCAMBMDAEMKAAADLMEDMAMELEEGMDDEMLALMAADGADMAADEDADLEMKAKLKMEDELHLEBEDEEHDFDMAMELMEMLLEMDLLLLFEAEMAEMFDMMLEEEMAEEFEELEEEKAADDEMMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM";
-/* ========== Giản đồ từ: [chữ gốc, pinyin, Hán Việt, nghĩa, [[từ, pinyin, Hán Việt, nghĩa, cách nhớ]]] ========== */
-const MM=[
-["电","diàn","điện","điện",[["电脑","diànnǎo","điện não","máy tính","bộ não chạy điện"],["电话","diànhuà","điện thoại","điện thoại, cuộc gọi","nói chuyện qua điện"],["电影","diànyǐng","điện ảnh","phim","hình bóng chạy bằng điện"],["电视","diànshì","điện thị","ti vi","nhìn bằng điện"],["电梯","diàntī","điện thê","thang máy","cái thang chạy điện"],["电池","diànchí","điện trì","pin","cái ao chứa điện"],["充电","chōngdiàn","sung điện","sạc điện","nạp đầy điện"],["停电","tíngdiàn","đình điện","mất điện","điện dừng lại"]]],
-["水","shuǐ","thủy","nước",[["水泵","shuǐbèng","thủy bơm","máy bơm nước","cái bơm nước"],["水平","shuǐpíng","thủy bình","trình độ","mặt nước phẳng, làm mốc đo"],["水果","shuǐguǒ","thủy quả","hoa quả","quả mọng nước"],["薪水","xīnshuǐ","tân thủy","tiền lương","củi và nước, tiền sinh hoạt"],["开水","kāishuǐ","khai thủy","nước sôi","nước đã “mở”, tức là sôi"],["洪水","hóngshuǐ","hồng thủy","lũ lụt","nước lớn"],["香水","xiāngshuǐ","hương thủy","nước hoa","nước thơm"]]],
-["机","jī","cơ","máy; cơ hội",[["手机","shǒujī","thủ cơ","điện thoại di động","máy cầm tay"],["飞机","fēijī","phi cơ","máy bay","máy biết bay"],["机场","jīchǎng","cơ trường","sân bay","bãi của máy bay"],["司机","sījī","tư cơ","tài xế","người điều khiển máy"],["机会","jīhuì","cơ hội","cơ hội","dịp gặp đúng lúc"],["机器","jīqì","cơ khí","máy móc","đồ dùng là máy"],["机器人","jīqìrén","cơ khí nhân","robot","người máy"]]],
-["工","gōng","công","việc làm, thợ",[["工作","gōngzuò","công tác","công việc, làm việc","làm việc"],["工人","gōngrén","công nhân","công nhân","người thợ"],["工厂","gōngchǎng","công xưởng","nhà máy","xưởng làm việc"],["工程师","gōngchéngshī","công trình sư","kỹ sư","thầy về công trình"],["工具","gōngjù","công cụ","dụng cụ","đồ để làm việc"],["工业","gōngyè","công nghiệp","công nghiệp","nghề làm ra máy, hàng"],["手工","shǒugōng","thủ công","làm bằng tay","việc làm bằng tay"]]],
-["学","xué","học","học",[["学习","xuéxí","học tập","học tập","học và tập"],["学校","xuéxiào","học hiệu","trường học","nơi để học"],["学生","xuésheng","học sinh","học sinh","người đi học"],["同学","tóngxué","đồng học","bạn học","cùng học"],["大学","dàxué","đại học","đại học","bậc học lớn"],["科学","kēxué","khoa học","khoa học","môn học có hệ thống"],["学期","xuéqī","học kỳ","học kỳ","kỳ học"],["留学","liúxué","lưu học","du học","ở lại nước ngoài để học"]]],
-["生","shēng","sinh","sinh ra, sống",[["生活","shēnghuó","sinh hoạt","cuộc sống","sống và hoạt động"],["生日","shēngrì","sinh nhật","sinh nhật","ngày sinh"],["生意","shēngyi","sinh ý","việc buôn bán","chuyện làm ăn để sống"],["生产","shēngchǎn","sinh sản","sản xuất","làm ra sản phẩm"],["医生","yīshēng","y sinh","bác sĩ","người làm nghề y"],["发生","fāshēng","phát sinh","xảy ra","việc nảy ra"],["生气","shēngqì","sinh khí","tức giận","bốc khí lên"]]],
-["动","dòng","động","động, chuyển động",[["活动","huódòng","hoạt động","hoạt động","đang sống, đang động"],["运动","yùndòng","vận động","thể thao, vận động","chuyển động cơ thể"],["自动","zìdòng","tự động","tự động","tự nó chuyển động"],["感动","gǎndòng","cảm động","cảm động","lòng rung động"],["激动","jīdòng","kích động","xúc động","bị kích lên"],["动物","dòngwù","động vật","động vật","vật biết cử động"],["动作","dòngzuò","động tác","động tác","cử động làm ra"]]],
-["心","xīn","tâm","lòng, tim",[["开心","kāixīn","khai tâm","vui vẻ","mở lòng"],["小心","xiǎoxīn","tiểu tâm","cẩn thận","để ý từng chút nhỏ"],["放心","fàngxīn","phóng tâm","yên tâm","thả lỏng lòng"],["粗心","cūxīn","thô tâm","cẩu thả","lòng dạ thô, không kỹ"],["耐心","nàixīn","nại tâm","kiên nhẫn","lòng chịu đựng được"],["关心","guānxīn","quan tâm","quan tâm","lòng hướng về"],["担心","dānxīn","đảm tâm","lo lắng","gánh trong lòng"],["中心","zhōngxīn","trung tâm","trung tâm","điểm giữa"]]],
-["车","chē","xa","xe",[["汽车","qìchē","khí xa","ô tô","xe chạy bằng hơi"],["火车","huǒchē","hỏa xa","tàu hỏa","xe chạy bằng lửa"],["出租车","chūzūchē","xuất tô xa","taxi","xe cho thuê"],["堵车","dǔchē","đổ xa","tắc đường","xe bị chặn"],["停车","tíngchē","đình xa","đỗ xe","dừng xe"],["车站","chēzhàn","xa trạm","bến xe, nhà ga","trạm của xe"],["骑车","qíchē","kỵ xa","đi xe đạp","cưỡi xe"]]],
-["酒","jiǔ","tửu","rượu, đồ uống có cồn",[["啤酒","píjiǔ","ti tửu","bia","“bi” phiên âm beer + rượu"],["白酒","báijiǔ","bạch tửu","rượu trắng","rượu màu trắng"],["酒吧","jiǔbā","tửu ba","quán bar, quán bia","“ba” phiên âm bar + rượu"],["酒店","jiǔdiàn","tửu điếm","khách sạn","xưa là quán rượu có chỗ trọ"],["喝酒","hējiǔ","hát tửu","uống rượu bia","uống rượu"],["葡萄酒","pútaojiǔ","bồ đào tửu","rượu vang","rượu nho"]]],
-["开","kāi","khai","mở",[["开始","kāishǐ","khai thủy","bắt đầu","mở đầu"],["开车","kāichē","khai xa","lái xe","cho xe chạy"],["开会","kāihuì","khai hội","họp","mở cuộc họp"],["开关","kāiguān","khai quan","công tắc","mở và đóng"],["打开","dǎkāi","đả khai","mở ra, bật","đánh cho mở"],["离开","líkāi","ly khai","rời khỏi","tách ra"],["公开","gōngkāi","công khai","công khai","mở cho mọi người biết"]]],
-["发","fā","phát","phát ra",[["发现","fāxiàn","phát hiện","phát hiện","làm hiện ra"],["发展","fāzhǎn","phát triển","phát triển","mở rộng ra"],["出发","chūfā","xuất phát","xuất phát","bắt đầu ra đi"],["发烧","fāshāo","phát thiêu","sốt","người nóng như đốt"],["发票","fāpiào","phát phiếu","hóa đơn","phiếu phát ra khi mua"],["发明","fāmíng","phát minh","phát minh","làm sáng ra cái mới"],["开发","kāifā","khai phát","phát triển, khai thác","mở ra và phát triển"]]],
-["气","qì","khí","khí, hơi",[["天气","tiānqì","thiên khí","thời tiết","khí trời"],["空气","kōngqì","không khí","không khí","khí trong khoảng không"],["气温","qìwēn","khí ôn","nhiệt độ không khí","độ ấm của khí trời"],["客气","kèqi","khách khí","khách sáo","cư xử như khách"],["脾气","píqi","tỳ khí","tính khí","khí ở lá lách, tính nóng nảy"],["力气","lìqi","lực khí","sức lực","hơi sức"],["煤气","méiqì","môi khí","khí ga","khí từ than"]]],
-["出","chū","xuất","ra",[["出差","chūchāi","xuất sai","đi công tác","được sai ra ngoài"],["出口","chūkǒu","xuất khẩu","lối ra; xuất khẩu","cửa để ra"],["出现","chūxiàn","xuất hiện","xuất hiện","hiện ra"],["出生","chūshēng","xuất sinh","ra đời","sinh ra"],["演出","yǎnchū","diễn xuất","biểu diễn","diễn ra cho xem"],["突出","tūchū","đột xuất","nổi bật","nhô hẳn ra"],["付出","fùchū","phó xuất","bỏ ra (công sức, tiền)","trao ra"]]],
-["成","chéng","thành","thành, trở thành",[["成功","chénggōng","thành công","thành công","nên công việc"],["成绩","chéngjì","thành tích","thành tích, điểm","kết quả làm nên"],["完成","wánchéng","hoàn thành","hoàn thành","làm xong trọn vẹn"],["成为","chéngwéi","thành vi","trở thành","thành ra là"],["养成","yǎngchéng","dưỡng thành","hình thành thói quen","nuôi cho thành"],["成本","chéngběn","thành bản","giá thành, chi phí","vốn để làm thành"],["成熟","chéngshú","thành thục","chín chắn, chín","đã chín"]]],
-["感","gǎn","cảm","cảm thấy",[["感觉","gǎnjué","cảm giác","cảm giác, cảm thấy","cảm mà biết"],["感谢","gǎnxiè","cảm tạ","cảm ơn","cảm ơn trong lòng"],["感冒","gǎnmào","cảm mạo","cảm cúm","bị nhiễm lạnh"],["感情","gǎnqíng","cảm tình","tình cảm","tình trong lòng"],["感兴趣","gǎnxìngqù","cảm hứng thú","có hứng thú","cảm thấy thú vị"],["敏感","mǐngǎn","mẫn cảm","nhạy cảm","cảm nhận nhanh"]]],
-["合","hé","hợp","hợp, gộp lại",[["合适","héshì","hợp thích","vừa vặn, thích hợp","hợp và vừa"],["适合","shìhé","thích hợp","phù hợp với","vừa với ai, việc gì"],["合格","hégé","hợp cách","đạt tiêu chuẩn","đúng quy cách"],["合同","hétong","hợp đồng","hợp đồng","cùng nhau thỏa thuận"],["合作","hézuò","hợp tác","hợp tác","cùng làm"],["符合","fúhé","phù hợp","đúng với (yêu cầu)","khớp với"],["结合","jiéhé","kết hợp","kết hợp","buộc lại làm một"]]],
-["安","ān","an","yên, đặt",[["安全","ānquán","an toàn","an toàn","yên ổn trọn vẹn"],["安排","ānpái","an bài","sắp xếp","đặt vào hàng"],["安静","ānjìng","an tĩnh","yên tĩnh","yên và lặng"],["安装","ānzhuāng","an trang","lắp đặt","đặt vào vị trí"],["平安","píng'ān","bình an","bình an","yên bình"],["不安","bù'ān","bất an","lo lắng, bất an","không yên"],["保安","bǎo'ān","bảo an","bảo vệ (nghề)","giữ cho yên"]]],
-["理","lǐ","lý","lẽ, sắp xếp",[["管理","guǎnlǐ","quản lý","quản lý","trông coi, sắp xếp"],["修理","xiūlǐ","tu lý","sửa chữa","sửa cho đúng"],["理解","lǐjiě","lý giải","hiểu, thông cảm","hiểu ra lẽ"],["经理","jīnglǐ","kinh lý","giám đốc","người trông coi việc"],["整理","zhěnglǐ","chỉnh lý","sắp xếp, dọn dẹp","xếp cho ngay ngắn"],["理想","lǐxiǎng","lý tưởng","lý tưởng","điều nghĩ tới là đúng lẽ"],["道理","dàoli","đạo lý","lẽ phải","con đường và lẽ"]]],
-["打","dǎ","đả","đánh; làm (động từ đa năng)",[["打折","dǎzhé","đả chiết","giảm giá","bẻ bớt giá"],["打扰","dǎrǎo","đả nhiễu","làm phiền","quấy nhiễu"],["打扫","dǎsǎo","đả tảo","quét dọn","quét"],["打算","dǎsuàn","đả toán","dự định","tính trước"],["打印","dǎyìn","đả ấn","in","đóng chữ lên giấy"],["打工","dǎgōng","đả công","làm thuê","đi làm việc"],["打扮","dǎban","đả ban","ăn diện","sửa soạn"]]],
-["人","rén","nhân","người",[["客人","kèrén","khách nhân","khách","người khách"],["主人","zhǔrén","chủ nhân","chủ nhà","người chủ"],["别人","biéren","biệt nhân","người khác","người riêng khác"],["老人","lǎorén","lão nhân","người già","người già"],["人民币","rénmínbì","nhân dân tệ","nhân dân tệ","tiền của nhân dân"],["人口","rénkǒu","nhân khẩu","dân số","số miệng người"],["个人","gèrén","cá nhân","cá nhân","từng người"]]],
-["会","huì","hội","họp; biết; dịp",[["会议","huìyì","hội nghị","cuộc họp","họp để bàn"],["约会","yuēhuì","ước hội","cuộc hẹn","hẹn gặp"],["误会","wùhuì","ngộ hội","hiểu lầm","hiểu sai"],["社会","shèhuì","xã hội","xã hội","người tụ lại"],["会员","huìyuán","hội viên","thành viên","người trong hội"],["宴会","yànhuì","yến hội","tiệc","cuộc gặp có tiệc"],["体会","tǐhuì","thể hội","cảm nhận, thấm","hiểu bằng chính mình"]]],
-["自","zì","tự","tự mình",[["自己","zìjǐ","tự kỷ","bản thân","chính mình"],["自然","zìrán","tự nhiên","tự nhiên","tự nó như thế"],["自信","zìxìn","tự tin","tự tin","tin vào mình"],["自由","zìyóu","tự do","tự do","theo ý mình"],["自行车","zìxíngchē","tự hành xa","xe đạp","xe tự mình đạp đi"],["来自","láizì","lai tự","đến từ","đến từ đâu"],["自觉","zìjué","tự giác","tự giác","tự mình biết"]]]
+/* ========== Giản đồ từ ==========
+ MR: chữ gốc|pinyin|Hán Việt|nghĩa|các từ. MX: từ ngoài sổ. MG: cách nhớ viết tay, từ khác ghép từ nghĩa từng chữ trong MC. */
+const MR=[
+"电|diàn|điện|điện|电脑 电话 电影 电视 电梯 电池 充电 停电 电动车",
+"水|shuǐ|thủy|nước|水泵 水平 水果 薪水 开水 洪水 香水 汽水",
+"机|jī|cơ|máy; cơ hội|手机 飞机 机场 司机 机会 机器 机器人 登机牌 登机 转机",
+"工|gōng|công|việc làm, thợ|工作 工人 工厂 工程师 工具 工业 手工 工资",
+"学|xué|học|học|学习 学校 学生 同学 大学 科学 学期 留学 奖学金",
+"生|shēng|sinh|sinh ra, sống|生活 生日 生意 生产 医生 发生 生气 研究生 一生 生命 卫生 产生",
+"动|dòng|động|động, chuyển động|活动 运动 自动 感动 激动 动物 动作 动车",
+"心|xīn|tâm|lòng, tim|开心 小心 放心 粗心 耐心 关心 担心 中心 细心 内心 伤心",
+"车|chē|xa|xe|汽车 火车 出租车 堵车 停车 车站 骑车 车位",
+"酒|jiǔ|tửu|rượu, đồ uống có cồn|啤酒 白酒 酒吧 酒店 喝酒 葡萄酒",
+"开|kāi|khai|mở|开始 开车 开会 开关 打开 离开 公开 开玩笑",
+"发|fā|phát|phát ra|发现 发展 出发 发烧 发票 发明 开发 发送 发出 转发",
+"气|qì|khí|khí, hơi|天气 空气 气温 客气 脾气 力气 煤气 气候",
+"出|chū|xuất|ra|出差 出口 出现 出生 演出 突出 付出 出租 推出 出行 指出",
+"成|chéng|thành|thành, trở thành|成功 成绩 完成 成为 养成 成本 成熟",
+"感|gǎn|cảm|cảm thấy|感觉 感谢 感冒 感情 感兴趣 敏感 感人",
+"合|hé|hợp|hợp, gộp lại|合适 适合 合格 合同 合作 符合 结合",
+"安|ān|an|yên, đặt|安全 安排 安静 安装 平安 不安 保安 安检",
+"理|lǐ|lý|lẽ, sắp xếp|管理 修理 理解 经理 整理 理想 道理 理发",
+"打|dǎ|đả|đánh; làm (động từ đa năng)|打折 打扰 打扫 打算 打印 打工 打扮 打招呼 打针 打败 打印机",
+"人|rén|nhân|người|客人 主人 别人 老人 人民币 人口 个人 负责人 人生",
+"会|huì|hội|họp; biết; dịp|会议 约会 误会 社会 会员 宴会 体会 聚会",
+"自|zì|tự|tự mình|自己 自然 自信 自由 自行车 来自 自觉 自学",
+"子|zǐ|tử|con; (đuôi từ)|盒子 袋子 例子 母子 孙子 镜子 帽子 袜子 牌子 肚子 鼻子 叶子 样子",
+"大|dà / dài|đại|to|大概 大巴 大夫 大厅 大赛 大自然 大约 大量 大大",
+"点|diǎn|điểm|điểm|地点 景点 点名 重点 优点 缺点 点头 特点 差点儿",
+"来|lái|lai|đến|本来 将来 到来 从来 原来 用来 来不及 来得及",
+"然|rán|nhiên|như thế|果然 既然 竟然 仍然 大自然 自然 忽然 然而",
+"作|zuò|tác|làm|作用 作为 作文 作品 作家 作者 动作 叫作",
+"加|jiā|gia|thêm|加班 增加 加强 加入 加油 加油站 更加 加上",
+"法|fǎ|pháp|phép, cách|法律 方法 语法 想法 看法 说法 无法 做法",
+"不|bù|bất|không|不管 不满 不仅 不够 不如 不得不 不必 不断",
+"得|dé|đắc|được|值得 获得 取得 赢得 得意 不得不 来得及 记得",
+"一|yī|nhất|một|一切 一生 一下 一定 一共 一起 一样 一直",
+"好|hǎo|hảo|tốt|好处 友好 好笑 只好 好好 正好 美好",
+"年|nián|niên|năm|少年 青年 中年 老年 年龄 童年 年底",
+"到|dào|đáo|đến|到处 到底 到来 提到 等到 起到 达到",
+"时|shí|thời|giờ|按时 当时 及时 准时 时间表 同时 暂时",
+"快|kuài|khoái|nhanh; vui|凉快 快餐 愉快 快递 赶快 加快 快速",
+"于|yú|ư|ở, với|于是 对于 由于 便于 用于 低于 高于",
+"少|shǎo / shào|thiểu / thiếu|ít; trẻ|减少 少年 少数 少量 少见 至少 缺少",
+"部|bù|bộ|phần, bộ|部分 部门 东部 西部 南部 北部 全部",
+"餐|cān|xan|bữa ăn|中餐 午餐 早餐 晚餐 快餐 聚餐 餐厅",
+"上|shàng|thượng|trên, lên|上门 线上 基本上 实际上 加上 赶上",
+"面|miàn|diện|mặt|面试 面对 对面 方面 上面 下面",
+"有|yǒu|hữu|có|有趣 所有 有着 现有 有效 只有",
+"中|zhōng|trung|giữa|中餐 期中 中年 之中 从中 其中",
+"小|xiǎo|tiểu|nhỏ|小吃 小组 小说 小伙子 从小 大小",
+"下|xià|hạ|dưới, xuống|留下 零下 线下 下降 底下 一下",
+"意|yì|ý|ý|得意 故意 生意 意见 主意 同意",
+"方|fāng|phương|phương; cách|方法 前方 对方 方式 方面 东方",
+"过|guò|quá / qua|qua|超过 过程 路过 不过 通过 错过",
+"高|gāo|cao|cao|高级 高价 高速 高考 高温 高于",
+"后|hòu|hậu|sau|后悔 之后 今后 前后 以后 后天",
+"前|qián|tiền|trước|前方 之前 目前 眼前 前后 提前",
+"家|jiā|gia|nhà; chuyên gia|作家 家庭 家长 家乡 老家 家具",
+"球|qiú|cầu|bóng, cầu|乒乓球 排球 球迷 球队 地球 全球",
+"地|dì|địa|đất|地点 地址 地球 目的地 各地 地图",
+"客|kè|khách|khách|顾客 乘客 旅客 客气 客厅 不客气",
+"女|nǚ|nữ|nữ|父女 母女 孙女 女性 女人 女儿",
+"日|rì|nhật|ngày|日子 日常 日期 日记 假日 节假日",
+"公|gōng|công|chung|公里 办公 公路 公共 公交车 公司",
+"假|jià|giá|nghỉ; giả|寒假 度假 假日 节假日 暑假 休假",
+"见|jiàn|kiến|thấy, gặp|意见 少见 不见 再见 听见 常见",
+"用|yòng|dụng|dùng|作用 使用 费用 用于 用来 不用",
+"网|wǎng|võng|lưới, mạng|网购 互联网 网友 网址 网页 上网",
+"路|lù|lộ|đường|公路 十字路口 道路 路过 走路 路上",
+"名|míng|danh|tên|报名 点名 著名 名人 名单 名字",
+"话|huà|thoại|lời nói|对话 普通话 笑话 话剧 打电话 电话",
+"同|tóng|đồng|cùng|共同 同时 同样 相同 不同 同事",
+"难|nán|nan|khó|困难 难道 难受 难忘 难听 难看",
+"友|yǒu|hữu|bạn|友好 友情 友谊 网友 女朋友 小朋友",
+"为|wéi / wèi|vi / vị|làm; vì|作为 成为 分为 为了 为什么 以为",
+"期|qī|kỳ|kỳ|期中 期末 日期 假期 学期 星期",
+"院|yuàn|viện|viện, sân|学院 院长 院子 剧院 住院 出院",
+"信|xìn|tín|tin|自信 信心 信号 信息 短信 回信",
+"看|kàn|khán|nhìn|看法 观看 查看 好看 看来 看病",
+"常|cháng|thường|thường|日常 平常 正常 常常 常用 常见",
+"情|qíng|tình|tình|爱情 情况 心情 感情 友情 事情",
+"本|běn|bản|gốc; vốn|本来 本科 基本 基本上 本子 笔记本",
+"表|biǎo|biểu|bảng; tỏ ra|表扬 表格 时间表 表现 表示 手表",
+"分|fēn|phân / phận|chia|部分 分数 十分 分为 分开 分钟",
+"多|duō|đa|nhiều|多么 多数 多样 许多 多少 差不多",
+"重|zhòng / chóng|trọng / trùng|nặng; lại|重新 重点 尊重 重视 体重 严重",
+"对|duì|đối|đối, đúng|对话 对方 面对 反对 对于 对面",
+"果|guǒ|quả|quả; kết quả|果然 结果 效果 果汁 如果 水果",
+"经|jīng|kinh|trải qua|经验 经济 经历 已经 经常 经理",
+"办|bàn|biện|làm, lo liệu|举办 办事 办公 办理 办公室 办法",
+"便|biàn / pián|tiện|tiện|随便 不便 便于 顺便 便宜 方便",
+"明|míng|minh|sáng, rõ|证明 说明 说明书 明天 明年 明白",
+"文|wén|văn|chữ, văn|文件 作文 文字 文章 中文 文化",
+"晚|wǎn|vãn|muộn, tối|晚餐 晚安 夜晚 晚上 晚会 晚点",
+"数|shù|số|số|分数 数字 多数 少数 人数 数量",
+"课|kè|khóa|bài học|功课 课堂 课程 上课 下课 课文",
+"听|tīng|thính|nghe|听力 收听 听众 听见 听说 好听",
+"说|shuō|thuyết|nói|说明 说明书 小说 说法 再说 听说",
+"间|jiān|gian|khoảng, gian|时间表 之间 中间 卫生间 房间 时间",
+"身|shēn|thân|thân|身份证 健身 健身房 全身 身体 身边",
+"爱|ài|ái|yêu|爱情 爱心 可爱 喜爱 爱人 爱好",
+"全|quán|toàn|toàn, đủ|安全 全身 全球 全部 全都 完全",
+"游|yóu|du|đi chơi; bơi|导游 游玩 旅游 游客 游戏 游泳",
+"道|dào|đạo|đường; lẽ|道歉 难道 味道 街道 道路 知道",
+"放|fàng|phóng|thả, đặt|放弃 放松 播放 放假 放学 放心",
+"物|wù|vật|vật|购物 食物 植物 动物 动物园 礼物",
+"国|guó|quốc|nước|国际 国籍 中国 出国 国家 外国",
+"回|huí|hồi|về, lại|回忆 回信 回复 回去 回来 回答",
+"节|jié|tiết|tiết; lễ|节约 节假日 季节 节日 节目 过节",
+"可|kě|khả|có thể, đáng|可怜 可惜 可以 可是 可爱 可能",
+"力|lì|lực|sức|能力 听力 压力 力气 努力 巧克力",
+"入|rù|nhập|vào|收入 加入 入住 入口 入学 进入",
+"提|tí|đề|nâng, nêu|提醒 提供 提出 提到 提前 提高",
+"门|mén|môn|cửa|专门 部门 上门 出门 门口 门票",
+"员|yuán|viên|người, viên|人员 会员 售票员 队员 演员 运动员",
+"场|chǎng|trường|bãi, nơi|市场 停车场 操场 商场 机场 球场",
+"现|xiàn|hiện|hiện|现金 现有 出现 表现 发现 现在",
+"房|fáng|phòng|nhà, phòng|房租 厨房 房东 健身房 房子 房间",
+"东|dōng|đông|đông|东部 房东 东北 东南 东方 东西",
+"馆|guǎn|quán|quán|使馆 旅馆 体育馆 图书馆 宾馆 饭馆",
+"口|kǒu|khẩu|miệng, cửa|入口 出口 十字路口 口语 路口 门口",
+"字|zì|tự|chữ|十字路口 文字 数字 名字 字典 汉字",
+"教|jiào|giáo|dạy|教师 教授 教学 教育 教练 教室",
+"语|yǔ|ngữ|tiếng|语法 词语 口语 外语 汉语 语言",
+"习|xí|tập|tập|预习 自习 习惯 复习 学习 练习",
+"正|zhèng|chính|đúng, thẳng|正确 正好 真正 正常 正式 正在",
+"老|lǎo|lão|già|老年 老是 老家 老虎 老人 老师",
+"受|shòu|thụ|nhận, chịu|感受 难受 受伤 接受 受到 受不了",
+"记|jì|ký|nhớ, ghi|日记 记者 忘记 笔记 笔记本 记得",
+"体|tǐ|thể|thân thể|体检 体温 体重 体育 体育馆 身体",
+"温|wēn|ôn|ấm|体温 气温 温度 低温 高温 降温",
+"是|shì|thị|là, đúng|就是 是否 要是 老是 于是 可是",
+"保|bǎo|bảo|giữ|保护 环保 保证 保安 保险 保存",
+"关|guān|quan|đóng, liên quan|关键 关心 开关 关系 有关 关于",
+"外|wài|ngoại|ngoài|外出 外套 另外 此外 外卖",
+"相|xiāng / xiàng|tương / tướng|lẫn nhau|互相 相反 相同 相比 照相",
+"实|shí|thực / thật|thật|诚实 确实 实际 实际上 其实",
+"师|shī|sư|thầy|律师 厨师 师生 教师 师傅",
+"业|yè|nghiệp|nghề|毕业 专业 职业 毕业生 作业",
+"格|gé|cách|khuôn, cách|合格 价格 表格 性格 严格",
+"班|bān|ban|ca, lớp|加班 航班 上班 下班 班级",
+"价|jià|giá|giá|价格 价钱 低价 降价 高价",
+"降|jiàng|giáng|hạ|降低 降价 降落 降温 下降",
+"结|jié|kết|kết, buộc|结果 结账 总结 结婚 结束",
+"考|kǎo|khảo|thi|考虑 考生 报考 高考 考试",
+"费|fèi|phí|phí|浪费 免费 收费 费用 学费",
+"目|mù|mục|mắt|目的 目标 目的地 目前 节目",
+"能|néng|năng|có thể|能力 能够 能否 只能 可能",
+"区|qū|khu|khu|区别 市区 郊区 景区 小区",
+"别|bié|biệt|riêng, khác|区别 性别 别人 别的 特别",
+"量|liàng|lượng|lượng|商量 质量 大量 少量 数量",
+"收|shōu|thu|thu|收入 收费 收拾 收听 收到",
+"请|qǐng|thỉnh|mời, xin|邀请 申请 请假 请客 请问",
+"证|zhèng|chứng|chứng|证明 签证 证件 身份证 保证",
+"食|shí|thực|ăn|食堂 食品 食物 零食 美食",
+"红|hóng|hồng|đỏ|西红柿 红包 红绿灯 红色 红茶",
+"头|tóu|đầu|đầu|馒头 头痛 抬头 点头 头发",
+"通|tōng|thông|thông|交通 普通话 普通 通知 通过",
+"景|jǐng|cảnh|cảnh|景区 景点 景色 美景 风景",
+"度|dù|độ|độ; trải qua|度假 态度 温度 摄氏度 速度",
+"士|shì|sĩ|người có học, người|博士 硕士 男士 护士 女士",
+"长|zhǎng|trưởng|lớn lên, đứng đầu|院长 家长 队长 增长 校长",
+"包|bāo|bao|bọc, túi|背包 红包 书包 包子 面包",
+"流|liú|lưu|chảy, trao đổi|流利 流行 交流 流汗 流血",
+"茶|chá|trà|trà|茶叶 红茶 茶馆 绿茶 奶茶",
+"查|chá|tra|tra, soát|调查 查找 查看 检查",
+"父|fù|phụ|bố|父亲 父母 父女 父子",
+"低|dī|đê|thấp|降低 低价 低温 低于",
+"交|jiāo|giao|giao|交流 交通 交警 公交车",
+"解|jiě|giải|gỡ, hiểu|解释 理解 了解 解决",
+"进|jìn|tiến|vào|进行 进入 进去 进来",
+"商|shāng|thương|buôn bán|商量 商品 商场 商店",
+"市|shì|thị|chợ, thành phố|市场 市区 城市 超市",
+"件|jiàn|kiện|cái, món|文件 证件 条件 邮件",
+"试|shì|thí|thử, thi|面试 笔试 试题 考试",
+"零|líng|linh|lẻ, không|零钱 零花钱 零食 零下",
+"花|huā|hoa|hoa; tiêu|零花钱 鲜花 开花 花园",
+"美|měi|mỹ|đẹp|美食 美景 美丽 美好",
+"停|tíng|đình|dừng|停车 停车场 暂停 停止",
+"速|sù|tốc|nhanh|车速 高速 快速 速度",
+"性|xìng|tính|tính; giới|男性 女性 性别 性格",
+"视|shì|thị|nhìn|重视 视频 电视剧 电视",
+"队|duì|đội|đội, hàng|球队 队员 队长 排队",
+"剧|jù|kịch|kịch|电视剧 京剧 话剧 剧院",
+"此|cǐ|thử|này|从此 因此 此次 此外",
+"各|gè|các|các|各个 各位 各种 各地",
+"料|liào|liệu|vật liệu|材料 资料 塑料 饮料",
+"干|gān / gàn|can / cán|khô; làm|干杯 饼干 干活儿 干净",
+"应|yìng / yīng|ứng|nên; ứng|应聘 答应 适应 应该",
+"着|zháo|trước|(đang)|着火 随着 接着 有着",
+"定|dìng|định|định|规定 肯定 决定 一定",
+"奖|jiǎng|tưởng|thưởng|奖金 获奖 奖学金 奖励",
+"细|xì|tế|nhỏ, kỹ|详细 仔细 细心 粗细",
+"准|zhǔn|chuẩn|chuẩn|标准 准确 准时 准备",
+"取|qǔ|thủ|lấy|获取 取消 取得 争取",
+"复|fù|phức / phục|lặp lại|复杂 复印 回复 复习",
+"其|qí|kỳ|nó, đó|其次 尤其 其中 其实",
+"位|wèi|vị|chỗ|单位 座位 车位 各位",
+"活|huó|hoạt|sống|活泼 活动 干活儿 生活",
+"兴|xìng / xīng|hứng / hưng|hứng|兴奋 感兴趣 兴趣 高兴",
+"印|yìn|ấn|in|印象 打印 打印机 复印",
+"最|zuì|tối|nhất|最终 最后 最好 最近",
+"排|pái|bài|xếp|安排 排球 排队 排列",
+"之|zhī|chi|của, đó|之中 之前 之后 之间",
+"早|zǎo|tảo|sớm|早餐 早晨 早上",
+"旅|lǚ|lữ|đi xa|旅客 旅行 旅馆",
+"演|yǎn|diễn|diễn|演出 演员 演唱",
+"任|rèn|nhiệm|đảm nhận|任何 责任 任务",
+"失|shī|thất|mất|失望 失败 失去",
+"乘|chéng|thừa|đi, cưỡi|乘坐 换乘 乘客",
+"减|jiǎn|giảm|bớt|减肥 减轻 减少",
+"内|nèi|nội|trong|内容 以内 内心",
+"无|wú|vô|không có|无聊 无论 无法",
+"祝|zhù|chúc|chúc|祝贺 庆祝 祝福",
+"如|rú|như|như|比如 不如 如果",
+"参|cān|tham|tham dự|参观 参赛 参加",
+"亲|qīn|thân|thân, ruột|亲戚 母亲 父亲",
+"计|jì|kế|tính|估计 计划 计算",
+"害|hài|hại|hại; thấy|害羞 厉害 害怕",
+"顺|shùn|thuận|xuôi, thuận|顺利 顺序 顺便",
+"原|yuán|nguyên|gốc|原谅 原因 原来",
+"许|xǔ|hứa|cho; có thể|允许 也许 许多",
+"技|jì|kỹ|kỹ năng|技术 科技 技巧",
+"月|yuè|nguyệt|trăng, tháng|月饼 月份 月亮",
+"离|lí|ly|rời|距离 远离 离开",
+"究|jiū|cứu|tìm hiểu|研究 究竟 研究生",
+"读|dú|độc|đọc|阅读 读者 读书",
+"码|mǎ|mã|mã|扫码 密码 号码",
+"管|guǎn|quản|trông coi|尽管 不管 管理",
+"答|dá / dā|đáp|đáp|答案 答应 回答",
+"使|shǐ|sử / sứ|dùng, sai khiến|即使 使用 使馆",
+"轻|qīng|khinh|nhẹ|轻松 减轻 年轻",
+"步|bù|bộ|bước|散步 跑步 进步",
+"苦|kǔ|khổ|đắng|辛苦 痛苦 苦瓜",
+"敢|gǎn|cảm|dám|勇敢 不敢 敢于",
+"图|tú|đồ|hình|图片 图书馆 地图",
+"互|hù|hỗ|lẫn nhau|相互 互联网 互动",
+"观|guān|quan|xem|观众 参观 观看",
+"功|gōng|công|công|功夫 成功 功课",
+"吃|chī|ngật|ăn|吃惊 小吃 好吃",
+"处|chù|xứ|nơi, chỗ|坏处 到处 好处",
+"富|fù|phú|giàu|丰富 富有 财富",
+"否|fǒu|phủ|không|否则 是否 能否",
+"责|zé|trách|trách nhiệm|负责 责任 负责人",
+"购|gòu|cấu|mua|购买 购物 网购",
+"基|jī|cơ|nền|基础 基本 基本上",
+"续|xù|tục|tiếp|继续 手续 连续",
+"怕|pà|phạ|sợ|恐怕 害怕 可怕",
+"普|pǔ|phổ|khắp|普遍 普通话 普通",
+"次|cì|thứ|lần, thứ|再次 其次 此次",
+"奶|nǎi|nãi|sữa|酸奶 奶茶 牛奶",
+"洲|zhōu|châu|châu lục|亚洲 欧洲 非洲",
+"例|lì|lệ|ví dụ|例如 举例 例子",
+"知|zhī|tri|biết|知识 通知 知道",
+"世|shì|thế|đời|世纪 世界 去世",
+"所|suǒ|sở|nơi; (sở)|厕所 所有 所以",
+"牙|yá|nha|răng|牙膏 牙刷 牙医",
+"海|hǎi|hải|biển|海洋 大海 海边",
+"息|xī|tức|tin; nghỉ|消息 信息 休息",
+"民|mín|dân|dân|民族 人民币 农民",
+"热|rè|nhiệt|nóng|热闹 热情 热水",
+"在|zài|tại|ở, đang|实在 正在 现在",
+"接|jiē|tiếp|đón, nhận|直接 接受 接着",
+"周|zhōu|chu|vòng, tuần|周围 周末 周年",
+"底|dǐ|để|đáy|到底 年底 底下",
+"共|gòng|cộng|cùng|共同 公共 一共",
+"约|yuē|ước|hẹn, ràng buộc|节约 约会 大约",
+"空|kōng|không|không, trống|空气 空调 天空",
+"吸|xī|hấp|hút|吸引 吸烟 呼吸",
+"修|xiū|tu|sửa|修理 维修 修改",
+"强|qiáng|cường|mạnh|加强 强大 强调",
+"租|zū|tô|thuê|出租 房租 出租车",
+"者|zhě|giả|người|作者 读者 记者",
+"满|mǎn|mãn|đầy|不满 满意 充满",
+"赶|gǎn|cản|đuổi, vội|赶快 赶紧 赶上",
+"指|zhǐ|chỉ|ngón tay; chỉ|指出 手指 指导",
+"亮|liàng|lượng|sáng|月亮 漂亮 明亮",
+"论|lùn|luận|luận|讨论 不论",
+"举|jǔ|cử|nâng, làm|举例 举行",
+"烦|fán|phiền|phiền|烦恼 麻烦",
+"梦|mèng|mộng|mơ|做梦 梦想",
+"光|guāng|quang|ánh sáng|阳光 不光",
+"首|shǒu|thủ|đầu|首都 首先",
+"广|guǎng|quảng|rộng|广告 广播",
+"积|jī|tích|tích góp|积极 积累",
+"持|chí|trì|giữ|坚持 支持",
+"紧|jǐn|khẩn|chặt|紧张 赶紧",
+"冷|lěng|lãnh|lạnh|冷静 寒冷",
+"千|qiān|thiên|nghìn|千万 千克",
+"引|yǐn|dẫn|dẫn|吸引 引起",
+"毛|máo|mao|lông|毛巾 毛衣",
+"皮|pí|bì|da|皮鞋 皮肤",
+"林|lín|lâm|rừng|树林 森林",
+"歌|gē|ca|bài hát|歌手 歌声",
+"按|àn|án|theo; ấn|按照 按时",
+"窗|chuāng|song|cửa sổ|窗户 窗口",
+"改|gǎi|cải|sửa|改变 修改",
+"将|jiāng|tương|sắp|将要 将来",
+"熟|shú|thục|chín, quen|熟悉 成熟",
+"推|tuī|thôi|đẩy|推迟 推出",
+"整|zhěng|chỉnh|chỉnh, trọn|整个 整理",
+"付|fù|phó|trả|支付 付出",
+"村|cūn|thôn|làng|农村 村子",
+"琴|qín|cầm|đàn|钢琴 提琴",
+"仅|jǐn|cận|chỉ|仅仅 不仅",
+"断|duàn|đoán / đoạn|đứt|判断 不断",
+"歉|qiàn|khiểm|áy náy|抱歉 道歉",
+"且|qiě|thả|vả lại|并且 而且",
+"杂|zá|tạp|lẫn lộn|杂志 复杂",
+"刚|gāng|cương|vừa|刚刚 刚才",
+"励|lì|lệ|khích lệ|鼓励 奖励",
+"疑|yí|nghi|ngờ|怀疑 疑问",
+"议|yì|nghị|bàn|建议 会议",
+"止|zhǐ|chỉ|ngừng|禁止 停止",
+"彩|cǎi|thái|màu|精彩 彩色",
+"绝|jué|tuyệt|dứt|拒绝 绝对",
+"浪|làng|lãng|sóng|浪漫 浪费",
+"联|lián|liên|liên kết|联系 互联网",
+"虎|hǔ|hổ|hổ|马虎 老虎",
+"讨|tǎo|thảo|bàn; đòi|讨厌 讨论",
+"往|wǎng|vãng|tới|往往 前往",
+"误|wù|ngộ|sai|错误 误会",
+"聘|pìn|sính|mời làm|招聘 应聘",
+"术|shù|thuật|kỹ thuật|艺术 技术",
+"争|zhēng|tranh|giành|竞争 争取",
+"葡|pú|bồ|nho|葡萄 葡萄酒",
+"警|jǐng|cảnh|canh phòng|警察 交警",
+"写|xiě|tả|viết|填写 写字",
+"弟|dì|đệ|em trai|兄弟 弟弟",
+"童|tóng|đồng|trẻ nhỏ|儿童 童年",
+"娘|niáng|nương|cô, mẹ|姑娘 新娘",
+"优|yōu|ưu|giỏi|优秀 优点",
+"礼|lǐ|lễ|lễ|礼貌 礼物",
+"幸|xìng|hạnh|may|幸福 幸运",
+"评|píng|bình|bình|批评 评价",
+"镜|jìng|kính|gương|眼镜 镜子",
+"巾|jīn|cân|khăn|纸巾 毛巾",
+"星|xīng|tinh|sao|星星 星期",
+"暖|nuǎn|noãn|ấm|暖和 温暖",
+"污|wū|ô|bẩn|污染 污水",
+"险|xiǎn|hiểm|hiểm|危险 保险",
+"左|zuǒ|tả|trái|左右 左边",
+"远|yuǎn|viễn|xa|永远 远离",
+"至|zhì|chí|đến mức|甚至 至少",
+"粗|cū|thô|thô|粗心 粗细",
+"当|dāng|đương|lúc, làm|当时 当然",
+"牌|pái|bài|biển, thẻ|登机牌 牌子",
+"困|kùn|khốn|khó|困难 困境",
+"凉|liáng|lương|mát|凉快 凉水",
+"醒|xǐng|tỉnh|tỉnh|提醒 醒来",
+"值|zhí|trị|giá trị|值得 价值",
+"厂|chǎng|xưởng|xưởng|工厂 厂长",
+"够|gòu|cú|đủ|能够 不够",
+"聚|jù|tụ|tụ|聚餐 聚会",
+"味|wèi|vị|vị|味道 口味",
+"巧|qiǎo|xảo|khéo|巧克力 技巧",
+"克|kè|khắc|thắng; (âm phiên)|巧克力 千克",
+"油|yóu|du|dầu|加油 加油站",
+"转|zhuǎn|chuyển|quay, chuyển|转机 转发",
+"落|luò|lạc|rơi|降落 落后",
+"座|zuò|tọa|chỗ ngồi|座位 讲座",
+"火|huǒ|hỏa|lửa|着火 火车",
+"末|mò|mạt|cuối|期末 周末",
+"组|zǔ|tổ|nhóm|小组 组成",
+"缺|quē|khuyết|thiếu|缺点 缺少",
+"压|yā|áp|ép|压力 血压",
+"夜|yè|dạ|đêm|夜晚 半夜",
+"份|fèn|phần / phận|phần|月份 身份证",
+"背|bēi / bèi|bối|lưng|背包 背后",
+"留|liú|lưu|giữ lại|留下 留学",
+"痛|tòng|thống|đau|头痛 痛苦",
+"鲜|xiān|tiên|tươi|鲜花 新鲜",
+"而|ér|nhi|mà|然而 而且",
+"由|yóu|do|tự|由于 自由",
+"香|xiāng|hương|thơm|香水 香蕉",
+"装|zhuāng|trang|lắp|安装 服装",
+"算|suàn|toán|tính|打算 计算",
+"已|yǐ|dĩ|đã|已经 早已",
+"城|chéng|thành|thành phố|城市 城里",
+"土|tǔ|thổ|đất|土地 土豆",
+"烟|yān|yên|khói, thuốc|抽烟 吸烟",
+"辣|là|lạt|cay|辣椒 麻辣",
+"破|pò|phá|vỡ|打破 破坏",
+"拍|pāi|phách|vỗ, chụp|拍照 球拍",
+"输|shū|thâu|thua|运输 输入",
+"存|cún|tồn|cất giữ|保存 存款",
+"响|xiǎng|hưởng|vang|影响 音响",
+"血|xuè|huyết|máu|血压 流血",
+"江|jiāng|giang|sông|长江 江南",
+"汗|hàn|hãn|mồ hôi|流汗 出汗",
+"台|tái|đài|đài, bục|台上 阳台",
+"汤|tāng|thang|canh|牛肉汤 鸡汤",
+"深|shēn|thâm|sâu|深色 深入",
+"列|liè|liệt|hàng|排列 列车",
+"省|shěng|tỉnh|tiết kiệm; tỉnh|省钱 省会",
+"烤|kǎo|khảo|nướng|烤肉 烧烤",
+"订|dìng|đính|đặt|订票 预订",
+"云|yún|vân|mây|云南 多云"
 ];
+const MX={"一下":["yíxià","nhất hạ","một chút, một lát"],"一共":["yīgòng","nhất cộng","tổng cộng"],"一定":["yīdìng","nhất định","nhất định"],"一样":["yīyàng","nhất dạng","giống nhau"],"一直":["yīzhí","nhất trực","suốt, luôn"],"一起":["yīqǐ","nhất khởi","cùng nhau"],"上班":["shàngbān","thượng ban","đi làm"],"上网":["shàngwǎng","thượng võng","lên mạng"],"上课":["shàngkè","thượng khóa","lên lớp, vào học"],"上面":["shàngmiàn","thượng diện","bên trên"],"下班":["xiàbān","hạ ban","tan làm"],"下课":["xiàkè","hạ khóa","tan học"],"下面":["xiàmiàn","hạ diện","bên dưới"],"不同":["bùtóng","bất đồng","khác nhau"],"不安":["bù'ān","bất an","lo lắng, bất an"],"不客气":["bùkèqi","bất khách khí","không có gì"],"不敢":["bùgǎn","bất cảm","không dám"],"不用":["bùyòng","bất dụng","không cần"],"不见":["bùjiàn","bất kiến","không thấy, không gặp"],"世界":["shìjiè","thế giới","thế giới"],"东北":["dōngběi","đông bắc","đông bắc"],"东南":["dōngnán","đông nam","đông nam"],"东方":["dōngfāng","đông phương","phương Đông"],"东西":["dōngxi","đông tây","đồ vật"],"个人":["gèrén","cá nhân","cá nhân"],"中国":["Zhōngguó","trung quốc","Trung Quốc"],"中心":["zhōngxīn","trung tâm","trung tâm"],"中文":["Zhōngwén","trung văn","tiếng Trung"],"中间":["zhōngjiān","trung gian","ở giữa"],"为了":["wèile","vị liễu","để, vì"],"为什么":["wèishénme","vị thập ma","tại sao"],"主人":["zhǔrén","chủ nhân","chủ nhà"],"习惯":["xíguàn","tập quán","thói quen, quen"],"书包":["shūbāo","thư bao","cặp sách"],"了解":["liǎojiě","liễu giải","hiểu rõ"],"争取":["zhēngqǔ","tranh thủ","cố giành lấy"],"事情":["shìqing","sự tình","việc, chuyện"],"云南":["Yúnnán","vân nam","tỉnh Vân Nam"],"互动":["hùdòng","hỗ động","tương tác"],"人口":["rénkǒu","nhân khẩu","dân số"],"人民币":["rénmínbì","nhân dân tệ","nhân dân tệ"],"从小":["cóngxiǎo","tòng tiểu","từ nhỏ"],"付出":["fùchū","phó xuất","bỏ ra (công sức, tiền)"],"以为":["yǐwéi","dĩ vi","tưởng là"],"以后":["yǐhòu","dĩ hậu","sau này"],"价值":["jiàzhí","giá trị","giá trị"],"休假":["xiūjià","hưu giá","nghỉ phép"],"休息":["xiūxi","hưu tức","nghỉ ngơi"],"会议":["huìyì","hội nghị","cuộc họp"],"住院":["zhùyuàn","trú viện","nằm viện"],"体会":["tǐhuì","thể hội","cảm nhận, thấm"],"体育":["tǐyù","thể dục","thể thao, thể dục"],"体育馆":["tǐyùguǎn","thể dục quán","nhà thi đấu"],"作业":["zuòyè","tác nghiệp","bài tập"],"便宜":["piányi","tiện nghi","rẻ"],"保存":["bǎocún","bảo tồn","lưu, bảo quản"],"保安":["bǎo'ān","bảo an","bảo vệ (nghề)"],"保险":["bǎoxiǎn","bảo hiểm","bảo hiểm"],"修改":["xiūgǎi","tu cải","chỉnh sửa"],"假期":["jiàqī","giá kỳ","kỳ nghỉ"],"停电":["tíngdiàn","đình điện","mất điện"],"充满":["chōngmǎn","sung mãn","tràn đầy"],"充电":["chōngdiàn","sung điện","sạc điện"],"公交车":["gōngjiāochē","công giao xa","xe buýt"],"公司":["gōngsī","công ty","công ty"],"公开":["gōngkāi","công khai","công khai"],"关于":["guānyú","quan ư","về, liên quan đến"],"关心":["guānxīn","quan tâm","quan tâm"],"关系":["guānxi","quan hệ","quan hệ"],"兴趣":["xìngqù","hứng thú","hứng thú, sở thích"],"其实":["qíshí","kỳ thực","thực ra"],"再见":["zàijiàn","tái kiến","tạm biệt"],"写字":["xiězì","tả tự","viết chữ"],"农民":["nóngmín","nông dân","nông dân"],"决定":["juédìng","quyết định","quyết định"],"准备":["zhǔnbèi","chuẩn bị","chuẩn bị"],"凉水":["liángshuǐ","lương thủy","nước lạnh"],"出国":["chūguó","xuất quốc","ra nước ngoài"],"出汗":["chūhàn","xuất hãn","toát mồ hôi"],"出生":["chūshēng","xuất sinh","ra đời"],"出租车":["chūzūchē","xuất tô xa","taxi"],"出门":["chūmén","xuất môn","ra khỏi nhà"],"出院":["chūyuàn","xuất viện","xuất viện"],"分开":["fēnkāi","phân khai","tách ra"],"分钟":["fēnzhōng","phân chung","phút"],"列车":["lièchē","liệt xa","đoàn tàu"],"刚才":["gāngcái","cương tài","ban nãy"],"别人":["biéren","biệt nhân","người khác"],"别的":["biéde","biệt đích","cái khác"],"前往":["qiánwǎng","tiền vãng","đi đến"],"办公室":["bàngōngshì","biện công thất","văn phòng"],"办法":["bànfǎ","biện pháp","cách, biện pháp"],"动物":["dòngwù","động vật","động vật"],"动物园":["dòngwùyuán","động vật viên","sở thú"],"努力":["nǔlì","nỗ lực","cố gắng, chăm chỉ"],"包子":["bāozi","bao tử","bánh bao"],"医生":["yīshēng","y sinh","bác sĩ"],"半夜":["bànyè","bán dạ","nửa đêm"],"卫生间":["wèishēngjiān","vệ sinh gian","nhà vệ sinh"],"厂长":["chǎngzhǎng","xưởng trưởng","giám đốc nhà máy"],"去世":["qùshì","khứ thế","qua đời"],"参加":["cānjiā","tham gia","tham gia"],"发明":["fāmíng","phát minh","phát minh"],"发烧":["fāshāo","phát thiêu","sốt"],"发现":["fāxiàn","phát hiện","phát hiện"],"发票":["fāpiào","phát phiếu","hóa đơn"],"受到":["shòudào","thụ đáo","nhận được, chịu"],"口味":["kǒuwèi","khẩu vị","khẩu vị"],"只有":["zhǐyǒu","chỉ hữu","chỉ có"],"只能":["zhǐnéng","chỉ năng","chỉ có thể"],"可以":["kěyǐ","khả dĩ","có thể, được"],"可怕":["kěpà","khả phạ","đáng sợ"],"可是":["kěshì","khả thị","nhưng"],"可爱":["kěài","khả ái","đáng yêu"],"可能":["kěnéng","khả năng","có lẽ, có thể"],"台上":["táishàng","đài thượng","trên sân khấu"],"号码":["hàomǎ","hiệu mã","số (điện thoại)"],"司机":["sījī","tư cơ","tài xế"],"合作":["hézuò","hợp tác","hợp tác"],"合同":["hétong","hợp đồng","hợp đồng"],"同事":["tóngshì","đồng sự","đồng nghiệp"],"同学":["tóngxué","đồng học","bạn học"],"同意":["tóngyì","đồng ý","đồng ý"],"名人":["míngrén","danh nhân","người nổi tiếng"],"名单":["míngdān","danh đơn","danh sách tên"],"名字":["míngzi","danh tự","tên"],"后天":["hòutiān","hậu thiên","ngày kia"],"听见":["tīngjiàn","thính kiến","nghe thấy"],"听说":["tīngshuō","thính thuyết","nghe nói"],"吸烟":["xīyān","hấp yên","hút thuốc lá"],"周年":["zhōunián","chu niên","năm tròn (kỷ niệm)"],"周末":["zhōumò","chu mạt","cuối tuần"],"呼吸":["hūxī","hô hấp","hít thở"],"商场":["shāngchǎng","thương trường","trung tâm mua sắm"],"商店":["shāngdiàn","thương điếm","cửa hàng"],"啤酒":["píjiǔ","ti tửu","bia"],"喜爱":["xǐài","hỷ ái","yêu thích"],"喝酒":["hējiǔ","hát tửu","uống rượu bia"],"回去":["huíqu","hồi khứ","trở về (đó)"],"回来":["huílai","hồi lai","trở lại (đây)"],"回答":["huídá","hồi đáp","trả lời"],"困境":["kùnjìng","khốn cảnh","cảnh khó khăn"],"国家":["guójiā","quốc gia","quốc gia"],"图书馆":["túshūguǎn","đồ thư quán","thư viện"],"土地":["tǔdì","thổ địa","đất đai"],"土豆":["tǔdòu","thổ đậu","khoai tây"],"地图":["dìtú","địa đồ","bản đồ"],"城市":["chéngshì","thành thị","thành phố"],"城里":["chénglǐ","thành lý","trong thành phố"],"复习":["fùxí","phục tập","ôn tập"],"外卖":["wàimài","ngoại mại","đồ ăn giao tận nơi"],"外国":["wàiguó","ngoại quốc","nước ngoài"],"外语":["wàiyǔ","ngoại ngữ","ngoại ngữ"],"多云":["duōyún","đa vân","nhiều mây"],"多少":["duōshao","đa thiểu","bao nhiêu"],"大学":["dàxué","đại học","đại học"],"大小":["dàxiǎo","đại tiểu","to nhỏ, kích cỡ"],"大海":["dàhǎi","đại hải","biển cả"],"天气":["tiānqì","thiên khí","thời tiết"],"天空":["tiānkōng","thiên không","bầu trời"],"头发":["tóufa","đầu phát","tóc"],"奖励":["jiǎnglì","tưởng lệ","khen thưởng"],"女人":["nǚrén","nữ nhân","phụ nữ"],"女儿":["nǚér","nữ nhi","con gái"],"女士":["nǚshì","nữ sĩ","quý bà, cô"],"女朋友":["nǚpéngyou","nữ bằng hữu","bạn gái"],"奶茶":["nǎichá","nãi trà","trà sữa"],"好吃":["hǎochī","hảo ngật","ngon"],"好听":["hǎotīng","hảo thính","hay, êm tai"],"好看":["hǎokàn","hảo khán","đẹp, hay"],"如果":["rúguǒ","như quả","nếu"],"字典":["zìdiǎn","tự điển","tự điển"],"存款":["cúnkuǎn","tồn khoản","tiền gửi"],"季节":["jìjié","quý tiết","mùa"],"学习":["xuéxí","học tập","học tập"],"学期":["xuéqī","học kỳ","học kỳ"],"学校":["xuéxiào","học hiệu","trường học"],"学生":["xuésheng","học sinh","học sinh"],"安装":["ānzhuāng","an trang","lắp đặt"],"安静":["ānjìng","an tĩnh","yên tĩnh"],"完成":["wánchéng","hoàn thành","hoàn thành"],"客人":["kèrén","khách nhân","khách"],"害怕":["hàipà","hại phạ","sợ"],"宴会":["yànhuì","yến hội","tiệc"],"宾馆":["bīnguǎn","tân quán","khách sạn"],"富有":["fùyǒu","phú hữu","giàu có"],"小区":["xiǎoqū","tiểu khu","khu dân cư"],"小心":["xiǎoxīn","tiểu tâm","cẩn thận"],"小朋友":["xiǎopéngyǒu","tiểu bằng hữu","bạn nhỏ, em nhỏ"],"工业":["gōngyè","công nghiệp","công nghiệp"],"工作":["gōngzuò","công tác","công việc, làm việc"],"工具":["gōngjù","công cụ","dụng cụ"],"工程师":["gōngchéngshī","công trình sư","kỹ sư"],"左边":["zuǒbian","tả biên","bên trái"],"已经":["yǐjīng","dĩ kinh","đã"],"常常":["chángcháng","thường thường","thường xuyên"],"常用":["chángyòng","thường dụng","hay dùng"],"常见":["chángjiàn","thường kiến","thường gặp"],"干净":["gānjìng","can tịnh","sạch sẽ"],"平安":["píng'ān","bình an","bình an"],"年轻":["niánqīng","niên khinh","trẻ"],"幸运":["xìngyùn","hạnh vận","may mắn"],"应该":["yīnggāi","ứng cai","nên"],"开会":["kāihuì","khai hội","họp"],"开关":["kāiguān","khai quan","công tắc"],"开发":["kāifā","khai phát","phát triển, khai thác"],"开始":["kāishǐ","khai thủy","bắt đầu"],"开心":["kāixīn","khai tâm","vui vẻ"],"开水":["kāishuǐ","khai thủy","nước sôi"],"开花":["kāihuā","khai hoa","nở hoa"],"开车":["kāichē","khai xa","lái xe"],"弟弟":["dìdi","đệ đệ","em trai"],"强大":["qiángdà","cường đại","lớn mạnh"],"强调":["qiángdiào","cường điệu","nhấn mạnh"],"当然":["dāngrán","đương nhiên","tất nhiên"],"彩色":["cǎisè","thái sắc","nhiều màu"],"影响":["yǐngxiǎng","ảnh hưởng","ảnh hưởng"],"忘记":["wàngjì","vong ký","quên"],"感兴趣":["gǎnxìngqù","cảm hứng thú","có hứng thú"],"感冒":["gǎnmào","cảm mạo","cảm cúm"],"成本":["chéngběn","thành bản","giá thành, chi phí"],"成熟":["chéngshú","thành thục","chín chắn, chín"],"成绩":["chéngjì","thành tích","thành tích, điểm"],"房子":["fángzi","phòng tử","căn nhà"],"房间":["fángjiān","phòng gian","căn phòng"],"所以":["suǒyǐ","sở dĩ","cho nên"],"手工":["shǒugōng","thủ công","làm bằng tay"],"手指":["shǒuzhǐ","thủ chỉ","ngón tay"],"手机":["shǒujī","thủ cơ","điện thoại di động"],"手续":["shǒuxù","thủ tục","thủ tục"],"手表":["shǒubiǎo","thủ biểu","đồng hồ đeo tay"],"打开":["dǎkāi","đả khai","mở ra, bật"],"打扫":["dǎsǎo","đả tảo","quét dọn"],"打电话":["dǎdiànhuà","đả điện thoại","gọi điện"],"打破":["dǎpò","đả phá","phá vỡ"],"打算":["dǎsuàn","đả toán","dự định"],"技巧":["jìqiǎo","kỹ xảo","kỹ xảo"],"抽烟":["chōuyān","trừu yên","hút thuốc"],"担心":["dānxīn","đảm tâm","lo lắng"],"拍照":["pāizhào","phách chiếu","chụp ảnh lấy"],"指导":["zhǐdǎo","chỉ đạo","hướng dẫn"],"排列":["páiliè","bài liệt","sắp xếp theo thứ tự"],"提琴":["tíqín","đề cầm","đàn vĩ cầm"],"提高":["tígāo","đề cao","nâng cao"],"收到":["shōudào","thu đáo","nhận được"],"放假":["fàngjià","phóng giá","được nghỉ"],"放学":["fàngxué","phóng học","tan trường"],"放心":["fàngxīn","phóng tâm","yên tâm"],"敏感":["mǐngǎn","mẫn cảm","nhạy cảm"],"教室":["jiàoshì","giáo thất","phòng học"],"敢于":["gǎnyú","cảm ư","dám (làm)"],"文化":["wénhuà","văn hóa","văn hóa"],"新娘":["xīnniáng","tân nương","cô dâu"],"新鲜":["xīnxiān","tân tiên","tươi mới"],"方便":["fāngbiàn","phương tiện","thuận tiện"],"旅游":["lǚyóu","lữ du","du lịch"],"早上":["zǎoshang","tảo thượng","buổi sáng"],"早已":["zǎoyǐ","tảo dĩ","từ lâu đã"],"时间":["shíjiān","thời gian","thời gian"],"明亮":["míngliàng","minh lượng","sáng sủa"],"明天":["míngtiān","minh thiên","ngày mai"],"明年":["míngnián","minh niên","sang năm"],"明白":["míngbai","minh bạch","hiểu, rõ"],"星期":["xīngqī","tinh kỳ","tuần, thứ"],"晚上":["wǎnshang","vãn thượng","buổi tối"],"晚会":["wǎnhuì","vãn hội","tiệc tối, dạ hội"],"晚点":["wǎndiǎn","vãn điểm","trễ giờ (tàu, máy bay)"],"最后":["zuìhòu","tối hậu","cuối cùng, sau cùng"],"最好":["zuìhǎo","tối hảo","tốt nhất"],"最近":["zuìjìn","tối cận","gần đây"],"月亮":["yuèliang","nguyệt lượng","mặt trăng"],"有关":["yǒuguān","hữu quan","có liên quan"],"服装":["fúzhuāng","phục trang","trang phục"],"本子":["běnzi","bản tử","quyển vở"],"机会":["jīhuì","cơ hội","cơ hội"],"机器":["jīqì","cơ khí","máy móc"],"机器人":["jīqìrén","cơ khí nhân","robot"],"机场":["jīchǎng","cơ trường","sân bay"],"村子":["cūnzi","thôn tử","ngôi làng"],"来自":["láizì","lai tự","đến từ"],"校长":["xiàozhǎng","hiệu trưởng","hiệu trưởng"],"检查":["jiǎnchá","kiểm tra","kiểm tra"],"欧洲":["Ōuzhōu","âu châu","châu Âu"],"正在":["zhèngzài","chính tại","đang"],"水平":["shuǐpíng","thủy bình","trình độ"],"水果":["shuǐguǒ","thủy quả","hoa quả"],"水泵":["shuǐbèng","thủy bơm","máy bơm nước"],"汉字":["hànzì","hán tự","chữ Hán"],"汉语":["Hànyǔ","hán ngữ","tiếng Hán"],"江南":["Jiāngnán","giang nam","vùng Giang Nam"],"污水":["wūshuǐ","ô thủy","nước thải"],"汽车":["qìchē","khí xa","ô tô"],"洪水":["hóngshuǐ","hồng thủy","lũ lụt"],"流汗":["liúhàn","lưu hãn","đổ mồ hôi"],"流血":["liúxuè","lưu huyết","chảy máu"],"海边":["hǎibiān","hải biên","bờ biển"],"深入":["shēnrù","thâm nhập","đi sâu"],"深色":["shēnsè","thâm sắc","màu đậm"],"温暖":["wēnnuǎn","ôn noãn","ấm áp, ấm cúng"],"游客":["yóukè","du khách","du khách"],"游戏":["yóuxì","du hý","trò chơi"],"游泳":["yóuyǒng","du vịnh","bơi"],"满意":["mǎnyì","mãn ý","hài lòng"],"漂亮":["piàoliang","phiêu lượng","xinh đẹp"],"火车":["huǒchē","hỏa xa","tàu hỏa"],"烤肉":["kǎoròu","khảo nhục","thịt nướng"],"烧烤":["shāokǎo","thiêu khảo","đồ nướng BBQ"],"热情":["rèqíng","nhiệt tình","nhiệt tình"],"热水":["rèshuǐ","nhiệt thủy","nước nóng"],"煤气":["méiqì","môi khí","khí ga"],"照相":["zhàoxiàng","chiếu tướng","chụp ảnh"],"爱人":["àiren","ái nhân","vợ, chồng"],"爱好":["àihào","ái hiếu","sở thích"],"牙刷":["yáshuā","nha xoát","bàn chải đánh răng"],"牙医":["yáyī","nha y","nha sĩ"],"牛奶":["niúnǎi","ngưu nãi","sữa bò"],"牛肉汤":["niúròutāng","ngưu nhục thang","canh thịt bò"],"特别":["tèbié","đặc biệt","đặc biệt"],"现在":["xiànzài","hiện tại","bây giờ"],"班级":["bānjí","ban cấp","lớp học"],"球场":["qiúchǎng","cầu trường","sân bóng"],"球拍":["qiúpāi","cầu phách","vợt"],"生产":["shēngchǎn","sinh sản","sản xuất"],"生日":["shēngrì","sinh nhật","sinh nhật"],"生气":["shēngqì","sinh khí","tức giận"],"生活":["shēnghuó","sinh hoạt","cuộc sống"],"电影":["diànyǐng","điện ảnh","phim"],"电梯":["diàntī","điện thê","thang máy"],"电池":["diànchí","điện trì","pin"],"电脑":["diànnǎo","điện não","máy tính"],"电视":["diànshì","điện thị","ti vi"],"电话":["diànhuà","điện thoại","điện thoại, cuộc gọi"],"留学":["liúxué","lưu học","du học"],"疑问":["yíwèn","nghi vấn","thắc mắc"],"痛苦":["tòngkǔ","thống khổ","đau khổ"],"省会":["shěnghuì","tỉnh hội","tỉnh lỵ"],"省钱":["shěngqián","tỉnh tiền","tiết kiệm tiền"],"看来":["kànlai","khán lai","xem ra"],"看病":["kànbìng","khán bệnh","khám bệnh"],"知道":["zhīdào","tri đạo","biết"],"破坏":["pòhuài","phá hoại","phá hoại"],"礼物":["lǐwù","lễ vật","quà tặng"],"祝福":["zhùfú","chúc phúc","chúc phúc"],"离开":["líkāi","ly khai","rời khỏi"],"空调":["kōngtiáo","không điều","điều hòa"],"突出":["tūchū","đột xuất","nổi bật"],"窗口":["chuāngkǒu","song khẩu","cửa sổ quầy"],"笔记":["bǐjì","bút ký","ghi chép"],"笔记本":["bǐjìběn","bút ký bản","sổ tay; laptop"],"粗细":["cūxì","thô tế","độ to nhỏ"],"红绿灯":["hónglǜdēng","hồng lục đăng","đèn giao thông"],"红色":["hóngsè","hồng sắc","màu đỏ"],"红茶":["hóngchá","hồng trà","trà đen"],"练习":["liànxí","luyện tập","luyện tập"],"组成":["zǔchéng","tổ thành","tạo thành"],"经常":["jīngcháng","kinh thường","thường xuyên"],"经理":["jīnglǐ","kinh lý","giám đốc"],"结合":["jiéhé","kết hợp","kết hợp"],"结婚":["jiéhūn","kết hôn","kết hôn"],"结束":["jiéshù","kết thúc","kết thúc"],"绝对":["juéduì","tuyệt đối","tuyệt đối"],"维修":["wéixiū","duy tu","bảo trì, sửa chữa"],"绿茶":["lǜchá","lục trà","trà xanh"],"老人":["lǎorén","lão nhân","người già"],"老师":["lǎoshī","lão sư","giáo viên"],"考试":["kǎoshì","khảo thí","kỳ thi, thi"],"而且":["érqiě","nhi thả","mà còn"],"背后":["bèihòu","bối hậu","phía sau lưng"],"自动":["zìdòng","tự động","tự động"],"自己":["zìjǐ","tự kỷ","bản thân"],"自由":["zìyóu","tự do","tự do"],"自行车":["zìxíngchē","tự hành xa","xe đạp"],"自觉":["zìjué","tự giác","tự giác"],"节日":["jiérì","tiết nhật","ngày lễ"],"节目":["jiémù","tiết mục","chương trình, tiết mục"],"花园":["huāyuán","hoa viên","vườn hoa"],"苦瓜":["kǔguā","khổ qua","mướp đắng"],"茶馆":["cháguǎn","trà quán","quán trà"],"落后":["luòhòu","lạc hậu","lạc hậu, tụt lại"],"薪水":["xīnshuǐ","tân thủy","tiền lương"],"血压":["xuèyā","huyết áp","huyết áp"],"解决":["jiějué","giải quyết","giải quyết"],"计算":["jìsuàn","kế toán","tính toán"],"订票":["dìngpiào","đính phiếu","đặt vé"],"记得":["jìde","ký đắc","nhớ được"],"讲座":["jiǎngzuò","giảng tọa","buổi nói chuyện chuyên đề"],"评价":["píngjià","bình giá","đánh giá"],"语言":["yǔyán","ngữ ngôn","ngôn ngữ"],"请假":["qǐngjià","thỉnh giá","xin nghỉ"],"请客":["qǐngkè","thỉnh khách","mời khách, đãi"],"请问":["qǐngwèn","thỉnh vấn","xin hỏi"],"读书":["dúshū","độc thư","đọc sách, đi học"],"课文":["kèwén","khóa văn","bài khóa"],"财富":["cáifù","tài phú","của cải"],"走路":["zǒulù","tẩu lộ","đi bộ"],"超市":["chāoshì","siêu thị","siêu thị"],"跑步":["pǎobù","bào bộ","chạy bộ"],"路上":["lùshang","lộ thượng","trên đường"],"路口":["lùkǒu","lộ khẩu","ngã đường"],"身体":["shēntǐ","thân thể","cơ thể, sức khỏe"],"身边":["shēnbiān","thân biên","bên mình"],"车站":["chēzhàn","xa trạm","bến xe, nhà ga"],"输入":["shūrù","thâu nhập","nhập (dữ liệu)"],"辣椒":["làjiāo","lạt tiêu","ớt"],"过节":["guòjié","quá tiết","ăn tết, đón lễ"],"运动":["yùndòng","vận động","thể thao, vận động"],"运动员":["yùndòngyuán","vận động viên","vận động viên"],"运输":["yùnshū","vận thâu","vận chuyển"],"进去":["jìnqù","tiến khứ","đi vào"],"进来":["jìnlái","tiến lai","vào đây"],"进步":["jìnbù","tiến bộ","tiến bộ"],"连续":["liánxù","liên tục","liên tục"],"道理":["dàoli","đạo lý","lẽ phải"],"邮件":["yóujiàn","bưu kiện","thư điện tử, bưu kiện"],"酒吧":["jiǔbā","tửu ba","quán bar, quán bia"],"酒店":["jiǔdiàn","tửu điếm","khách sạn"],"醒来":["xǐnglái","tỉnh lai","tỉnh dậy"],"长江":["Chángjiāng","trường giang","sông Trường Giang"],"门口":["ménkǒu","môn khẩu","cửa, trước cửa"],"门票":["ménpiào","môn phiếu","vé vào cửa"],"阳台":["yángtái","dương đài","ban công"],"难听":["nántīng","nan thính","khó nghe"],"难看":["nánkàn","nan khán","xấu, khó coi"],"非洲":["Fēizhōu","phi châu","châu Phi"],"面包":["miànbāo","diện bao","bánh mì"],"音响":["yīnxiǎng","âm hưởng","dàn loa"],"预订":["yùdìng","dự đính","đặt trước"],"飞机":["fēijī","phi cơ","máy bay"],"饭馆":["fànguǎn","phạn quán","quán ăn"],"饮料":["yǐnliào","ẩm liệu","đồ uống"],"香水":["xiāngshuǐ","hương thủy","nước hoa"],"香蕉":["xiāngjiāo","hương tiêu","quả chuối"],"骑车":["qíchē","kỵ xa","đi xe đạp"],"高兴":["gāoxìng","cao hứng","vui mừng"],"鸡汤":["jītāng","kê thang","canh gà"],"麻辣":["málà","ma lạt","cay tê"]};
+const MG={"电脑":"bộ não chạy điện","电话":"nói chuyện qua điện","电影":"hình bóng chạy bằng điện","电视":"nhìn bằng điện","电梯":"cái thang chạy điện","电池":"cái ao chứa điện","充电":"nạp đầy điện","停电":"điện dừng lại","水泵":"cái bơm nước","水平":"mặt nước phẳng, làm mốc đo","水果":"quả mọng nước","薪水":"củi và nước, tiền sinh hoạt","开水":"nước đã “mở”, tức là sôi","洪水":"nước lớn","香水":"nước thơm","手机":"máy cầm tay","飞机":"máy biết bay","机场":"bãi của máy bay","司机":"người điều khiển máy","机会":"dịp gặp đúng lúc","机器":"đồ dùng là máy","机器人":"người máy","工作":"làm việc","工人":"người thợ","工厂":"xưởng làm việc","工程师":"thầy về công trình","工具":"đồ để làm việc","工业":"nghề làm ra máy, hàng","手工":"việc làm bằng tay","学习":"học và tập","学校":"nơi để học","学生":"người đi học","同学":"cùng học","大学":"bậc học lớn","科学":"môn học có hệ thống","学期":"kỳ học","留学":"ở lại nước ngoài để học","生活":"sống và hoạt động","生日":"ngày sinh","生意":"chuyện làm ăn để sống","生产":"làm ra sản phẩm","医生":"người làm nghề y","发生":"việc nảy ra","生气":"bốc khí lên","活动":"đang sống, đang động","运动":"chuyển động cơ thể","自动":"tự nó chuyển động","感动":"lòng rung động","激动":"bị kích lên","动物":"vật biết cử động","动作":"cử động làm ra","开心":"mở lòng","小心":"để ý từng chút nhỏ","放心":"thả lỏng lòng","粗心":"lòng dạ thô, không kỹ","耐心":"lòng chịu đựng được","关心":"lòng hướng về","担心":"gánh trong lòng","中心":"điểm giữa","汽车":"xe chạy bằng hơi","火车":"xe chạy bằng lửa","出租车":"xe cho thuê","堵车":"xe bị chặn","停车":"dừng xe","车站":"trạm của xe","骑车":"cưỡi xe","啤酒":"“bi” phiên âm beer + rượu","白酒":"rượu màu trắng","酒吧":"“ba” phiên âm bar + rượu","酒店":"xưa là quán rượu có chỗ trọ","喝酒":"uống rượu","葡萄酒":"rượu nho","开始":"mở đầu","开车":"cho xe chạy","开会":"mở cuộc họp","开关":"mở và đóng","打开":"đánh cho mở","离开":"tách ra","公开":"mở cho mọi người biết","发现":"làm hiện ra","发展":"mở rộng ra","出发":"bắt đầu ra đi","发烧":"người nóng như đốt","发票":"phiếu phát ra khi mua","发明":"làm sáng ra cái mới","开发":"mở ra và phát triển","天气":"khí trời","空气":"khí trong khoảng không","气温":"độ ấm của khí trời","客气":"cư xử như khách","脾气":"khí ở lá lách, tính nóng nảy","力气":"hơi sức","煤气":"khí từ than","出差":"được sai ra ngoài","出口":"cửa để ra","出现":"hiện ra","出生":"sinh ra","演出":"diễn ra cho xem","突出":"nhô hẳn ra","付出":"trao ra","成功":"nên công việc","成绩":"kết quả làm nên","完成":"làm xong trọn vẹn","成为":"thành ra là","养成":"nuôi cho thành","成本":"vốn để làm thành","成熟":"đã chín","感觉":"cảm mà biết","感谢":"cảm ơn trong lòng","感冒":"bị nhiễm lạnh","感情":"tình trong lòng","感兴趣":"cảm thấy thú vị","敏感":"cảm nhận nhanh","合适":"hợp và vừa","适合":"vừa với ai, việc gì","合格":"đúng quy cách","合同":"cùng nhau thỏa thuận","合作":"cùng làm","符合":"khớp với","结合":"buộc lại làm một","安全":"yên ổn trọn vẹn","安排":"đặt vào hàng","安静":"yên và lặng","安装":"đặt vào vị trí","平安":"yên bình","不安":"không yên","保安":"giữ cho yên","管理":"trông coi, sắp xếp","修理":"sửa cho đúng","理解":"hiểu ra lẽ","经理":"người trông coi việc","整理":"xếp cho ngay ngắn","理想":"điều nghĩ tới là đúng lẽ","道理":"con đường và lẽ","打折":"bẻ bớt giá","打扰":"quấy nhiễu","打扫":"quét","打算":"tính trước","打印":"đóng chữ lên giấy","打工":"đi làm việc","打扮":"sửa soạn","客人":"người khách","主人":"người chủ","别人":"người riêng khác","老人":"người già","人民币":"tiền của nhân dân","人口":"số miệng người","个人":"từng người","会议":"họp để bàn","约会":"hẹn gặp","误会":"hiểu sai","社会":"người tụ lại","会员":"người trong hội","宴会":"cuộc gặp có tiệc","体会":"hiểu bằng chính mình","自己":"chính mình","自然":"tự nó như thế","自信":"tin vào mình","自由":"theo ý mình","自行车":"xe tự mình đạp đi","来自":"đến từ đâu","自觉":"tự mình biết"};
+const MC={"一":"một","上":"trên, lên","下":"dưới, xuống","不":"không","专":"chuyên","业":"nghề","东":"đông","严":"nghiêm","个":"cái","中":"giữa","为":"làm; vì","主":"chủ","举":"nâng, làm","么":"(từ hỏi)","之":"của, đó","乒":"bóng bàn","乓":"bóng bàn","乘":"đi, cưỡi","习":"tập","乡":"làng quê","书":"sách","了":"xong","事":"việc","于":"ở, với","互":"lẫn nhau","交":"giao","产":"sinh ra","京":"kinh đô","人":"người","什":"(từ hỏi)","今":"nay","仍":"vẫn","从":"từ","付":"trả","以":"lấy, để","件":"cái, món","价":"giá","份":"phần","休":"nghỉ","众":"đám đông","优":"giỏi","伙":"bạn, nhóm","会":"họp, biết","伤":"bị thương","低":"thấp","住":"ở","体":"thân thể","作":"làm","使":"dùng, sai khiến","供":"cung cấp","便":"tiện","保":"giữ","信":"tin","修":"sửa","假":"nghỉ; giả","做":"làm","停":"dừng","健":"khỏe","傅":"thầy","儿":"trẻ; (đuôi từ)","充":"đầy","免":"miễn","入":"vào","全":"toàn, đủ","公":"chung","共":"cùng","关":"đóng, liên quan","兴":"hứng","其":"nó, đó","具":"đồ dùng","典":"sách mẫu","养":"nuôi","再":"lại","冒":"phạm phải","况":"tình trạng","准":"chuẩn","凉":"mát","减":"bớt","出":"ra","分":"chia","到":"đến","前":"trước","剧":"kịch","力":"sức","办":"làm, lo liệu","功":"công","加":"thêm","动":"động","努":"gắng","包":"bọc, túi","化":"biến đổi","北":"bắc","区":"khu","医":"chữa bệnh","十":"mười","午":"trưa","单":"đơn, tờ","卖":"bán","南":"nam","博":"rộng","卫":"giữ gìn","印":"in","厂":"xưởng","厅":"sảnh","历":"trải qua","压":"ép","原":"gốc","厨":"bếp","去":"đi","及":"kịp","友":"bạn","反":"ngược","发":"phát","受":"nhận, chịu","口":"miệng, cửa","另":"khác","只":"chỉ","叫":"gọi","可":"có thể, đáng","号":"dấu, số","司":"điều hành","吃":"ăn","各":"các","合":"hợp","同":"cùng","名":"tên","后":"sau","否":"không","吧":"quán","听":"nghe","员":"người, viên","味":"vị","品":"món, hàng","售":"bán","商":"buôn bán","啤":"bia","喜":"vui, thích","喝":"uống","器":"đồ, máy","回":"về, lại","园":"vườn","困":"khó","国":"nước","图":"hình","在":"ở, đang","场":"bãi, nơi","地":"đất","址":"nơi, nền","基":"nền","堂":"nhà lớn","堵":"chặn","增":"tăng","士":"người có học, người","处":"nơi, chỗ","复":"lặp lại","外":"ngoài","多":"nhiều","夜":"đêm","够":"đủ","大":"to","天":"trời, ngày","夫":"chồng, đàn ông","头":"đầu","套":"bọc ngoài","女":"nữ","好":"tốt","如":"như","始":"bắt đầu","婚":"cưới","子":"con; (đuôi từ)","字":"chữ","孙":"cháu","季":"mùa","学":"học","安":"yên","完":"xong, trọn","宜":"hợp","实":"thật","客":"khách","室":"phòng","宴":"tiệc","家":"nhà; chuyên gia","宾":"khách quý","寒":"lạnh","对":"đối, đúng","导":"dẫn","将":"sắp","尊":"kính","小":"nhỏ","少":"ít; trẻ","展":"mở ra","工":"việc, thợ","差":"kém, sai","己":"mình","已":"đã","巴":"(âm phiên)","币":"tiền","市":"chợ, thành phố","师":"thầy","常":"thường","平":"bằng","年":"năm","底":"đáy","店":"cửa hàng","度":"độ; trải qua","庭":"sân nhà","开":"mở","弃":"bỏ","式":"kiểu","强":"mạnh","当":"lúc, làm","影":"bóng, phim","律":"luật","得":"được","心":"lòng","忆":"nhớ","忘":"quên","快":"nhanh; vui","忽":"chợt","态":"dáng vẻ","怜":"thương","性":"tính; giới","总":"gộp","息":"tin; nghỉ","悔":"hối","情":"tình","惜":"tiếc","惯":"quen","想":"nghĩ","愉":"vui","意":"ý","感":"cảm","戏":"kịch, đùa","成":"thành","房":"nhà, phòng","所":"nơi; (sở)","手":"tay","打":"đánh, làm","扫":"quét","扬":"giơ cao","扮":"hóa trang","扰":"quấy","折":"gãy, bớt","护":"che chở","报":"báo","抬":"nâng","担":"gánh","拾":"nhặt","按":"theo; ấn","授":"trao","排":"xếp","接":"đón, nhận","提":"nâng, nêu","摄":"thu, hút","播":"phát, gieo","操":"luyện, cầm","收":"thu","放":"thả, đặt","故":"cũ; cố ý","效":"hiệu quả","敏":"nhạy","教":"dạy","数":"số","整":"chỉnh, trọn","文":"chữ, văn","新":"mới","方":"phương; cách","旅":"đi xa","无":"không có","既":"đã","日":"ngày","早":"sớm","时":"giờ","明":"sáng, rõ","星":"sao","是":"là, đúng","晚":"muộn, tối","普":"khắp","景":"cảnh","暂":"tạm","暑":"nóng","更":"càng","有":"có","朋":"bạn","期":"kỳ","末":"cuối","本":"gốc; vốn","机":"máy","束":"bó","来":"đến","松":"lỏng","果":"quả; kết quả","查":"tra, soát","柿":"quả hồng","标":"mốc, dấu","校":"trường","样":"kiểu dáng","格":"khuôn, cách","梯":"thang","检":"kiểm","植":"cây trồng","概":"tổng quát","歉":"áy náy","正":"đúng, thẳng","此":"này","母":"mẹ","比":"so","毕":"xong","氏":"họ","民":"dân","气":"khí","水":"nước","汁":"nước ép","汉":"Hán","池":"ao","汽":"hơi nước","油":"dầu","法":"phép, cách","泳":"bơi","泵":"bơm","洪":"lũ","活":"sống","济":"giúp","浪":"sóng","温":"ấm","游":"đi chơi; bơi","演":"diễn","激":"kích lên","火":"lửa","灯":"đèn","点":"điểm","烧":"đốt","然":"như thế","煤":"than","照":"chiếu, theo","熟":"chín, quen","爱":"yêu","父":"bố","物":"vật","特":"riêng, đặc biệt","玩":"chơi","现":"hiện","班":"ca, lớp","球":"bóng, cầu","理":"lẽ, sắp xếp","生":"sinh","用":"dùng","由":"tự","申":"trình bày","电":"điện","男":"nam","留":"giữ lại","病":"bệnh","痛":"đau","白":"trắng, rõ","的":"đích; của","目":"mắt","相":"lẫn nhau","看":"nhìn","真":"thật","眼":"mắt","着":"(đang)","知":"biết","短":"ngắn","硕":"to lớn","确":"chắc","示":"cho thấy","礼":"lễ","社":"hội, đoàn thể","票":"vé, phiếu","离":"rời","科":"môn, ngành","租":"thuê","程":"chặng, trình tự","空":"không, trống","突":"đột ngột","站":"trạm","竟":"rốt cuộc","章":"bài, chương","童":"trẻ nhỏ","笑":"cười","笔":"bút","符":"khớp","等":"đợi","答":"đáp","签":"ký","算":"tính","管":"trông coi","籍":"quê, sổ","粗":"thô","红":"đỏ","约":"hẹn, ràng buộc","级":"cấp","线":"dây, tuyến","练":"luyện","组":"nhóm","经":"trải qua","结":"kết, buộc","绩":"thành tích","绿":"xanh lá","缺":"thiếu","网":"lưới, mạng","美":"đẹp","老":"già","考":"thi","者":"người","而":"mà","耐":"chịu","职":"chức","联":"liên kết","聚":"tụ","育":"nuôi dạy","背":"lưng","能":"có thể","脑":"não","脾":"lá lách","自":"tự","至":"đến mức","航":"đi biển, bay","色":"màu, vẻ","节":"tiết; lễ","茶":"trà","萄":"nho","落":"rơi","著":"rõ rệt","葡":"nho","薪":"củi; lương","虎":"hổ","虑":"lo nghĩ","行":"đi; làm được","街":"phố","表":"bảng; tỏ ra","装":"lắp","西":"tây","见":"thấy, gặp","观":"xem","视":"nhìn","觉":"thấy, biết","解":"gỡ, hiểu","言":"lời","警":"canh phòng","计":"tính","议":"bàn","记":"nhớ, ghi","许":"cho; có thể","证":"chứng","词":"từ","试":"thử, thi","诚":"thật lòng","话":"lời nói","误":"sai","语":"tiếng","说":"nói","请":"mời, xin","课":"bài học","谊":"tình nghĩa","谢":"cảm ơn","账":"sổ nợ","质":"chất","购":"mua","费":"phí","赛":"thi đấu","走":"đi","赶":"đuổi, vội","起":"dậy; bắt đầu","超":"vượt","趣":"thú vị","路":"đường","身":"thân","车":"xe","边":"bên","达":"tới","过":"qua","运":"vận","进":"vào","迷":"mê","适":"vừa hợp","递":"đưa","通":"thông","速":"nhanh","道":"đường; lẽ","邀":"mời","郊":"ngoại ô","部":"phần, bộ","都":"đều","酒":"rượu","醒":"tỉnh","里":"dặm; trong","重":"nặng; lại","金":"vàng, tiền","量":"lượng","钟":"chuông, đồng hồ","钱":"tiền","错":"sai","长":"lớn lên, đứng đầu","门":"cửa","问":"hỏi","间":"khoảng, gian","队":"đội, hàng","际":"giữa, thực","降":"hạ","院":"viện, sân","随":"theo","难":"khó","零":"lẻ, không","青":"xanh, trẻ","静":"lặng","面":"mặt","页":"trang","顺":"xuôi, thuận","顾":"trông nom","预":"trước","风":"gió, vẻ","飞":"bay","食":"ăn","餐":"bữa ăn","饭":"cơm","馆":"quán","馒":"bánh bao","香":"thơm","验":"thử, nghiệm","骑":"cưỡi","高":"cao","龄":"tuổi","丽":"đẹp","鲜":"tươi","材":"vật liệu","释":"giải nghĩa","调":"điều","找":"tìm","亲":"thân, ruột","晨":"sáng sớm","频":"tần, liên tục","别":"riêng, khác","止":"ngừng","唱":"hát","流":"chảy, trao đổi","城":"thành phố","聘":"mời làm","邮":"thư từ","条":"điều","决":"quyết","题":"đề, câu hỏi","热":"nóng","步":"bước","术":"kỹ thuật","冷":"lạnh","买":"mua","贺":"mừng","衣":"áo","跑":"chạy","讨":"bàn; đòi","论":"luận","讲":"nói, giảng","因":"vì","变":"đổi","极":"cực","继":"nối","续":"tiếp","歌":"bài hát","声":"tiếng","规":"phép tắc","划":"vạch","杂":"lẫn lộn","志":"ghi chép","鼓":"trống","励":"khích lệ","花":"hoa; tiêu","树":"cây","林":"rừng","森":"rừng rậm","叶":"lá","海":"biển","洋":"đại dương","江":"sông","消":"tan, mất","污":"bẩn","染":"nhuộm","环":"vòng","境":"cõi","坏":"hỏng","换":"đổi","满":"đầy","失":"mất","败":"thua","赢":"thắng","输":"thua","塑":"nặn","料":"vật liệu","资":"của cải","饮":"uống","周":"vòng, tuần","围":"vây","钢":"thép","琴":"đàn","万":"vạn","也":"cũng","仅":"chỉ","仔":"nhỏ, kỹ","任":"đảm nhận","估":"ước lượng","位":"chỗ","何":"nào","例":"ví dụ","候":"thời tiết, đợi","值":"giá trị","允":"cho phép","先":"trước","光":"ánh sáng","克":"thắng; (âm phiên)","内":"trong","切":"cắt; mọi","则":"thì","判":"xét","利":"lợi, trôi chảy","务":"việc","千":"nghìn","即":"tức là","厉":"dữ","厌":"chán","厕":"nhà vệ sinh","参":"tham dự","取":"lấy","吸":"hút","告":"báo","呼":"gọi; thở ra","命":"mệnh","坐":"ngồi","坚":"cứng","奋":"phấn chấn","奖":"thưởng","定":"định","害":"hại; thấy","容":"chứa","密":"kín","察":"xem xét","尤":"đặc biệt","就":"liền","尽":"hết","巧":"khéo","巾":"khăn","帽":"mũ","干":"khô; làm","广":"rộng","庆":"mừng","序":"thứ tự","应":"nên; ứng","座":"chỗ ngồi","建":"dựng","引":"dẫn","张":"căng","必":"ắt","恼":"bực","悉":"biết rõ","惊":"kinh ngạc","戚":"thân thuộc","技":"kỹ năng","抱":"ôm","招":"vẫy, mời","持":"giữ","指":"ngón tay; chỉ","推":"đẩy","支":"chống đỡ","断":"đứt","族":"tộc","月":"trăng, tháng","望":"trông","杯":"cốc","案":"hồ sơ","梦":"mơ","次":"lần, thứ","毛":"lông","永":"mãi","泼":"hắt, linh lợi","漫":"tràn","烦":"phiền","片":"tấm","牌":"biển, thẻ","甚":"rất","登":"lên","皮":"da","盒":"hộp","直":"thẳng","码":"mã","研":"nghiền ngẫm","础":"đá kê cột","祝":"chúc","禁":"cấm","秀":"đẹp, giỏi","种":"loại","积":"tích góp","究":"tìm hiểu","紧":"chặt","系":"buộc","累":"chồng chất","纸":"giấy","细":"nhỏ, kỹ","羞":"thẹn","聊":"tán gẫu","肚":"bụng","肤":"da","肥":"béo","肯":"chịu","艺":"nghệ","获":"được","袋":"túi","袜":"tất","要":"cần, sắp","识":"biết","详":"kỹ","读":"đọc","谅":"lượng thứ","象":"hình","貌":"dáng mặt","负":"gánh","责":"trách nhiệm","距":"cách","轻":"nhẹ","远":"xa","迟":"muộn","送":"đưa","遍":"khắp","针":"kim","键":"then","镜":"gương","阅":"xem","阳":"mặt trời","鞋":"giày","饼":"bánh","首":"đầu","马":"ngựa","麻":"gai; tê","鼻":"mũi","户":"cửa, hộ","丰":"dồi dào","富":"giàu","刚":"vừa","才":"mới","怀":"ôm trong lòng","疑":"ngờ","精":"tinh","彩":"màu","拒":"chống","绝":"dứt","恐":"sợ","怕":"sợ","散":"tản","往":"tới","辛":"cay","苦":"đắng","竞":"đua","争":"giành","酸":"chua","奶":"sữa","亚":"(âm phiên)","洲":"châu lục","农":"nghề nông","村":"làng","填":"lấp","写":"viết","兄":"anh","弟":"em trai","姑":"cô","娘":"cô, mẹ","勇":"dũng","敢":"dám","幸":"may","福":"phúc","批":"phê","评":"bình","世":"đời","纪":"kỷ","牙":"răng","膏":"kem","暖":"ấm","和":"hòa","危":"nguy","险":"hiểm","闹":"ồn","左":"trái","右":"phải","最":"nhất","终":"cuối","且":"vả lại","并":"gộp","净":"sạch","该":"nên","备":"sẵn","亮":"sáng","牛":"bò","服":"phục","财":"tiền của","连":"nối","非":"(âm phiên); không","欧":"(âm phiên)","界":"ranh giới","刷":"chải","近":"gần","土":"đất","豆":"đậu","抽":"rút","烟":"khói, thuốc","漂":"nổi","蕉":"chuối","辣":"cay","椒":"ớt, tiêu","破":"vỡ","拍":"vỗ, chụp","维":"giữ","改":"sửa","存":"cất giữ","款":"khoản tiền","响":"vang","音":"âm","血":"máu","汗":"mồ hôi","半":"nửa","窗":"cửa sổ","台":"đài, bục","肉":"thịt","汤":"canh","鸡":"gà","深":"sâu","列":"hàng","省":"tiết kiệm; tỉnh","烤":"nướng","订":"đặt","云":"mây","瓜":"dưa","转":"quay, chuyển"};
+const MM=(()=>{const at={};V.forEach((w,i)=>{at[w[0]]=i});
+  const nd=w=>{const x=at[w]!==undefined?[V[at[w]][1],HV[at[w]],V[at[w]][2]]:MX[w];return[w,x[0],x[1],x[2],MG[w]||w.split("").map(c=>c+" "+(MC[c]||"")).join(" + ")]};
+  return MR.map(s=>{const p=s.split("|");return[p[0],p[1],p[2],p[3],p[4].split(" ").map(nd)]})})();
 
 /* ========== helpers ========== */
 const $=s=>document.querySelector(s);
@@ -1526,6 +1915,7 @@ function renderHome(){
   const gn=gNext(),gd=G.filter(g=>gst(g)==="lrn").length;
   $("#gHome").innerHTML=`Đã học ${G.filter(g=>S.gram[g.id]).length}/${G.length} điểm`+(gd?`, ${gd} điểm cần ôn lại`:"")+(gn?`. Tiếp theo: <b class="zh">${esc(gn.t)}</b>`:".");
   $("#goGram").hidden=!gn;
+  $("#mHome").textContent=`Một chữ gốc ghép thành nhiều từ, ví dụ 电: 电脑, 电话, 电池. Đã học ${MM.filter(m=>S.mind[m[0]]).length}/${MM.length} giản đồ.`;
   const doneToday=(S.days[today()]||{}).rev||0;
   $("#greet").textContent=due+nw===0?(doneToday?"Xong bài hôm nay. 做得好！":"Hôm nay không có thẻ cần ôn."):doneToday?`Còn ${due+nw} thẻ nữa là xong hôm nay.`:`Hôm nay có ${due+nw} thẻ chờ anh.`;
   const b=$("#goStudy");b.disabled=due+nw===0;b.textContent=doneToday&&due+nw?"Ôn tiếp":"Bắt đầu ôn thẻ";
@@ -1736,18 +2126,35 @@ $("#gram").addEventListener("click",e=>{
 $("#goGram").addEventListener("click",()=>{const g=gNext();GR.want=g?g.id:null;location.hash="ngu-phap"});
 
 /* ========== Giản đồ từ ========== */
-const M={id:null,hide:false,open:{},quiz:null};
+const M={q:"",set:"big",id:null,hide:false,open:{},quiz:null};
 const mFind=id=>MM.find(m=>m[0]===id);
 function mst(m){const c=S.mind[m[0]];return!c?"new":c.due<=Date.now()?"lrn":"mas"}
 const MNM={new:"Chưa học",lrn:"Cần ôn",mas:"Đã học"};
-const mRoot=w=>MM.find(m=>w.includes(m[0])&&m[4].some(x=>x[0]===w))||MM.find(m=>w.includes(m[0]));
+const mRoots=w=>MM.filter(m=>w.includes(m[0])&&(m[0]===w||m[4].some(x=>x[0]===w)));
+const MG_SETS=[["big","Từ 6 nhánh",m=>m[4].length>=6],["mid","3–5 nhánh",m=>m[4].length>2&&m[4].length<6],["two","2 nhánh",m=>m[4].length===2],["due","Cần ôn",m=>mst(m)==="lrn"],["all","Tất cả",()=>true]];
+const mPlain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/'/g,"");
+function renderMList(){
+  const q=mPlain(M.q.trim()),qz=M.q.trim(),qn=q.replace(/\s/g,"");
+  const L1=!q?MM.filter(MG_SETS.find(s=>s[0]===M.set)[2]):MM.map(m=>{
+    if(m[0]===qz)return[0,m];
+    if(mPlain(m[1]).split(" / ").includes(q)||mPlain(m[2]).split(" / ").includes(q))return[1,m];
+    if(mPlain(m[3]).includes(q)||m[4].some(w=>w[0].includes(qz)||mPlain(w[1]).includes(qn)||mPlain(w[2]).includes(q)||mPlain(w[3]).includes(q)))return[2,m];
+    return null}).filter(Boolean).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  document.querySelectorAll("#mind [data-mset]").forEach(b=>b.setAttribute("aria-pressed",String(!q&&b.dataset.mset===M.set)));
+  $("#mlist").innerHTML=L1.length?`<div class="mg">${L1.map(x=>`<button type="button" data-m="${x[0]}"><span class="hz2">${x[0]}</span><span class="hv">${esc(x[2])}</span><span class="small muted">${x[4].length} từ</span><span class="pill ${mst(x)}">${MNM[mst(x)]}</span></button>`).join("")}</div>`:`<p class="muted small">${q?"Không tìm thấy giản đồ nào.":"Nhóm này chưa có giản đồ."}</p>`;
+}
 function openMind(id){M.id=id;M.open={};M.quiz=null;M.hide=false;renderMind();window.scrollTo(0,0)}
 function renderMind(){
   const el=$("#mind"),m=mFind(M.id);
   if(!m){
-    const n=MM.filter(x=>S.mind[x[0]]).length;
-    el.innerHTML=`<p class="muted">Một chữ gốc ghép với nhiều chữ thành nhiều từ. Đã học ${n}/${MM.length} giản đồ.</p><div class="mg">${MM.map(x=>`<button type="button" data-m="${x[0]}"><span class="hz2">${x[0]}</span><span class="hv">${esc(x[2])}</span><span class="small muted">${x[4].length} từ</span><span class="pill ${mst(x)}">${MNM[mst(x)]}</span></button>`).join("")}</div>`;return}
-  const W=m[4],half=Math.ceil(W.length/2),H=Math.max(half,W.length-half)*100,q=M.quiz;
+    const n=MM.filter(x=>S.mind[x[0]]).length,nx=MM.find(x=>mst(x)==="lrn")||MM.find(x=>mst(x)==="new");
+    el.innerHTML=`<p class="muted">Một chữ gốc ghép với nhiều chữ thành nhiều từ. Đã học ${n}/${MM.length} giản đồ.</p>
+    ${nx?`<button class="btn" type="button" data-m="${nx[0]}">${mst(nx)==="lrn"?"Ôn lại":"Học tiếp"}: chữ <span class="zh">${nx[0]}</span> (${esc(nx[2])})</button>`:""}
+    <input type="search" id="mq" placeholder="Tìm chữ, từ, pinyin, Hán Việt, nghĩa" aria-label="Tìm giản đồ" value="${esc(M.q)}">
+    <div class="chips" role="group" aria-label="Nhóm giản đồ">${MG_SETS.map(([k,t,f])=>`<button type="button" class="chip" data-mset="${k}" aria-pressed="${k===M.set&&!M.q}">${t} <b>${MM.filter(f).length}</b></button>`).join("")}</div>
+    <div id="mlist"></div>`;
+    $("#mq").addEventListener("input",e=>{M.q=e.target.value;renderMList()});renderMList();return}
+  const W=m[4],half=Math.ceil(W.length/2),H=Math.max(half*100,150),q=M.quiz;
   const pos=W.map((_,i)=>{const l=i<half,c=l?half:W.length-half,k=l?i:i-half;return{l,y:(k+.5)*H/c}});
   const lines=pos.map(p=>{const x=p.l?34:66,y=p.y;return`<path d="M50 ${H/2} C ${p.l?40:60} ${H/2} ${p.l?42:58} ${y} ${x} ${y}"/>`}).join("");
   const node=(w,i)=>{const p=pos[i],done=q&&q.done[i],vis=q?done:(!M.hide||M.open[i]);
@@ -1780,7 +2187,8 @@ function mindPick(i){
 }
 $("#mind").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.m){M.sel=null;openMind(d.m)}
+  if(d.mset){M.set=d.mset;M.q="";$("#mq").value="";renderMList()}
+  else if(d.m){M.sel=null;openMind(d.m)}
   else if(d.home){M.sel=null;openMind(null)}
   else if(d.root)say(M.id);
   else if(d.mhide){M.hide=!M.hide;M.open={};M.sel=null;renderMind()}
@@ -1789,7 +2197,7 @@ $("#mind").addEventListener("click",e=>{
   else if(d.n!==undefined)mindPick(+d.n);
 });
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tomind]");if(b){M.want=b.dataset.tomind;location.hash="gian-do"}});
-const mindLink=i=>{const m=mRoot(V[i][0]);return m?`<button class="spk" type="button" data-tomind="${m[0]}">Giản đồ chữ ${m[0]}</button>`:""};
+const mindLink=i=>mRoots(V[i][0]).slice(0,2).map(m=>`<button class="spk" type="button" data-tomind="${m[0]}">Giản đồ ${m[0]}</button>`).join("");
 
 /* ========== Progress ========== */
 function renderProgress(){
@@ -1927,7 +2335,7 @@ const views=["hom-nay","the-tu","on-nhanh","gian-do","ngu-phap","thi-thu","tien-
 function route(){
   const h=location.hash.slice(1);view=views.includes(h)?h:"hom-nay";
   views.forEach(v=>{$("#v-"+v).hidden=v!==view});
-  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(view==="on-nhanh"||view==="gian-do"?"the-tu":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(view==="on-nhanh"?"the-tu":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(view==="the-tu"){inSession=false;renderStudy()}
   if(view!=="the-tu")inSession=false;
   if(view==="on-nhanh"){K.on=false;K.set=null;renderQuick()}
@@ -1938,7 +2346,13 @@ function route(){
 }
 function renderAll(){renderHome();renderProgress();if(view==="the-tu"&&!inSession)renderStudy()}
 window.addEventListener("hashchange",route);
-tRender();route();boot();
+/* báo khi điện thoại còn giữ bản cũ; tiến độ nằm trong localStorage nên tải lại không mất */
+const VER="2026-12-28.4";$("#ver").textContent="Phiên bản "+VER;
+let newVer=null;
+async function checkVer(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(/^[\w.-]{1,30}$/.test(v)&&v!==VER){newVer=v;$("#upd").hidden=false}}catch(e){}}
+$("#upd button").addEventListener("click",()=>{location.replace(location.pathname+"?v="+encodeURIComponent(newVer)+location.hash)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVer()});
+tRender();route();boot();checkVer();
 }
 </script>
 </body></html>
