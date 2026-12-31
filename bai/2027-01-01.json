@@ -1,0 +1,239 @@
+{
+ "ngay": "2027-01-01",
+ "chu_de": "Sở thích và thời tiết",
+ "on": [
+  {
+   "c": "用「把」说一件你昨天做完的事。",
+   "vi": "Dùng 把 nói một việc bạn đã làm xong hôm qua.",
+   "mau": [
+    "我把报告写好了。",
+    "Wǒ bǎ bàogào xiěhǎo le.",
+    "Tôi đã viết xong báo cáo."
+   ]
+  },
+  {
+   "c": "用「被」说一句话。",
+   "vi": "Dùng 被 nói một câu.",
+   "mau": [
+    "我的咖啡被朋友喝了。",
+    "Wǒ de kāfēi bèi péngyou hē le.",
+    "Cà phê của tôi bị bạn uống mất rồi."
+   ]
+  },
+  {
+   "c": "只要按时保养，设备会怎么样？",
+   "vi": "Chỉ cần bảo dưỡng đúng hạn, thiết bị sẽ thế nào?",
+   "mau": [
+    "只要按时保养，设备就很少出故障。",
+    "Zhǐyào ànshí bǎoyǎng, shèbèi jiù hěn shǎo chū gùzhàng.",
+    "Chỉ cần bảo dưỡng đúng hạn, thiết bị sẽ ít gặp sự cố."
+   ]
+  }
+ ],
+ "tu": [
+  [
+   "爱好",
+   "àihào",
+   "ái hảo",
+   "sở thích"
+  ],
+  [
+   "兴趣",
+   "xìngqù",
+   "hứng thú",
+   "hứng thú"
+  ],
+  [
+   "晴天",
+   "qíngtiān",
+   "tình thiên",
+   "trời nắng, trời quang"
+  ],
+  [
+   "阴天",
+   "yīntiān",
+   "âm thiên",
+   "trời âm u"
+  ],
+  [
+   "刮风",
+   "guā fēng",
+   "quát phong",
+   "nổi gió"
+  ],
+  [
+   "温度",
+   "wēndù",
+   "ôn độ",
+   "nhiệt độ"
+  ],
+  [
+   "降温",
+   "jiàngwēn",
+   "giáng ôn",
+   "giảm nhiệt, trời trở lạnh"
+  ],
+  [
+   "暖和",
+   "nuǎnhuo",
+   "noãn hòa",
+   "ấm áp"
+  ],
+  [
+   "凉快",
+   "liángkuai",
+   "lương khoái",
+   "mát mẻ"
+  ],
+  [
+   "爬山",
+   "pá shān",
+   "bò sơn",
+   "leo núi"
+  ],
+  [
+   "散步",
+   "sàn bù",
+   "tản bộ",
+   "đi dạo"
+  ],
+  [
+   "钓鱼",
+   "diào yú",
+   "điếu ngư",
+   "câu cá"
+  ]
+ ],
+ "ngu_phap": [
+  {
+   "t": "对……感兴趣",
+   "y": "có hứng thú với...",
+   "vd": [
+    [
+     "我对做啤酒很感兴趣。",
+     "Wǒ duì zuò píjiǔ hěn gǎn xìngqù.",
+     "Tôi rất có hứng thú với việc làm bia."
+    ]
+   ]
+  },
+  {
+   "t": "越……越……",
+   "y": "càng... càng...",
+   "vd": [
+    [
+     "天气越冷，我越想喝热咖啡。",
+     "Tiānqì yuè lěng, wǒ yuè xiǎng hē rè kāfēi.",
+     "Trời càng lạnh, tôi càng muốn uống cà phê nóng."
+    ]
+   ]
+  },
+  {
+   "t": "好像",
+   "y": "hình như, có vẻ như",
+   "vd": [
+    [
+     "外面好像要下雨了。",
+     "Wàimiàn hǎoxiàng yào xià yǔ le.",
+     "Bên ngoài hình như sắp mưa rồi."
+    ]
+   ]
+  }
+ ],
+ "doc": {
+  "loai": "doc-hieu",
+  "ten": "Ngày đầu năm",
+  "dong": [
+   [
+    "",
+    "今天是新年第一天，天气不错，是个晴天。",
+    "Jīntiān shì xīnnián dì yī tiān, tiānqì búcuò, shì ge qíngtiān.",
+    "Hôm nay là ngày đầu năm mới, thời tiết đẹp, trời nắng."
+   ],
+   [
+    "",
+    "可是天气预报说，明天会刮风，还会降温。",
+    "Kěshì tiānqì yùbào shuō, míngtiān huì guā fēng, hái huì jiàngwēn.",
+    "Nhưng dự báo thời tiết nói ngày mai sẽ nổi gió và trở lạnh."
+   ],
+   [
+    "",
+    "我的爱好是爬山和钓鱼，所以我打算今天去爬山。",
+    "Wǒ de àihào shì pá shān hé diào yú, suǒyǐ wǒ dǎsuàn jīntiān qù pá shān.",
+    "Sở thích của tôi là leo núi và câu cá, nên tôi định hôm nay đi leo núi."
+   ],
+   [
+    "",
+    "山上很凉快，越往上走，风景越漂亮。",
+    "Shān shang hěn liángkuai, yuè wǎng shàng zǒu, fēngjǐng yuè piàoliang.",
+    "Trên núi rất mát, càng đi lên cao, phong cảnh càng đẹp."
+   ],
+   [
+    "",
+    "晚上回家以后，我和家人一起散步，然后喝一杯暖和的咖啡。",
+    "Wǎnshang huí jiā yǐhòu, wǒ hé jiārén yìqǐ sàn bù, ránhòu hē yì bēi nuǎnhuo de kāfēi.",
+    "Tối về nhà, tôi đi dạo cùng gia đình, sau đó uống một cốc cà phê ấm."
+   ]
+  ],
+  "tu": [
+   [
+    "天气预报",
+    "tiānqì yùbào",
+    "thiên khí dự báo",
+    "dự báo thời tiết"
+   ],
+   [
+    "风景",
+    "fēngjǐng",
+    "phong cảnh",
+    "phong cảnh"
+   ]
+  ]
+ },
+ "hoi": [
+  {
+   "c": "今天天气怎么样？",
+   "vi": "Hôm nay thời tiết thế nào?",
+   "mau": [
+    "今天是晴天，天气不错。",
+    "Jīntiān shì qíngtiān, tiānqì búcuò.",
+    "Hôm nay trời nắng, thời tiết đẹp."
+   ]
+  },
+  {
+   "c": "明天天气会怎么样？",
+   "vi": "Ngày mai thời tiết sẽ thế nào?",
+   "mau": [
+    "明天会刮风，还会降温。",
+    "Míngtiān huì guā fēng, hái huì jiàngwēn.",
+    "Ngày mai sẽ nổi gió và trở lạnh."
+   ]
+  },
+  {
+   "c": "他的爱好是什么？",
+   "vi": "Sở thích của anh ấy là gì?",
+   "mau": [
+    "他的爱好是爬山和钓鱼。",
+    "Tā de àihào shì pá shān hé diào yú.",
+    "Sở thích của anh ấy là leo núi và câu cá."
+   ]
+  },
+  {
+   "c": "你对什么感兴趣？",
+   "vi": "Bạn có hứng thú với cái gì? (dùng 对……感兴趣)",
+   "mau": [
+    "我对咖啡很感兴趣。",
+    "Wǒ duì kāfēi hěn gǎn xìngqù.",
+    "Tôi rất có hứng thú với cà phê."
+   ]
+  },
+  {
+   "c": "用「越……越……」说说天气。",
+   "vi": "Dùng 越……越…… nói về thời tiết.",
+   "mau": [
+    "雨越下越大。",
+    "Yǔ yuè xià yuè dà.",
+    "Mưa càng lúc càng to."
+   ]
+  }
+ ]
+}
