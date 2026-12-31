@@ -1,0 +1,375 @@
+{
+ "ngay": "2026-12-29",
+ "chu_de": "Mua sắm và ăn uống",
+ "on": [
+  {
+   "c": "Dùng 先……然后…… kể hai việc bạn làm sáng nay.",
+   "vi": "",
+   "mau": [
+    "我先洗澡，然后喝咖啡。",
+    "Wǒ xiān xǐ zǎo, ránhòu hē kāfēi.",
+    "Tôi tắm trước, sau đó uống cà phê."
+   ]
+  },
+  {
+   "c": "你今天骑摩托车去公司吗？路上堵车吗？",
+   "vi": "Hôm nay bạn đi xe máy đến công ty à? Đường có tắc không?",
+   "mau": [
+    "我今天骑摩托车去公司，路上不堵车。",
+    "Wǒ jīntiān qí mótuōchē qù gōngsī, lùshang bù dǔ chē.",
+    "Hôm nay tôi đi xe máy đến công ty, đường không tắc."
+   ]
+  }
+ ],
+ "tu": [
+  [
+   "菜单",
+   "càidān",
+   "thái đơn",
+   "thực đơn"
+  ],
+  [
+   "点",
+   "diǎn",
+   "điểm",
+   "gọi (món)"
+  ],
+  [
+   "推荐",
+   "tuījiàn",
+   "thôi tiến",
+   "giới thiệu, gợi ý"
+  ],
+  [
+   "味道",
+   "wèidào",
+   "vị đạo",
+   "vị, hương vị"
+  ],
+  [
+   "苦",
+   "kǔ",
+   "khổ",
+   "đắng"
+  ],
+  [
+   "酸",
+   "suān",
+   "toan",
+   "chua"
+  ],
+  [
+   "啤酒",
+   "píjiǔ",
+   "ti tửu",
+   "bia"
+  ],
+  [
+   "打包",
+   "dǎbāo",
+   "đả bao",
+   "gói mang về"
+  ],
+  [
+   "打折",
+   "dǎzhé",
+   "đả chiết",
+   "giảm giá"
+  ],
+  [
+   "扫码",
+   "sǎo mǎ",
+   "tảo mã",
+   "quét mã"
+  ],
+  [
+   "付款",
+   "fùkuǎn",
+   "phó khoản",
+   "thanh toán"
+  ],
+  [
+   "顾客",
+   "gùkè",
+   "cố khách",
+   "khách hàng"
+  ]
+ ],
+ "ngu_phap": [
+  {
+   "t": "越来越 + tính từ",
+   "y": "càng ngày càng...",
+   "vd": [
+    [
+     "我们的顾客越来越多。",
+     "Wǒmen de gùkè yuè lái yuè duō.",
+     "Khách của chúng tôi càng ngày càng đông."
+    ]
+   ]
+  },
+  {
+   "t": "不但……而且……",
+   "y": "không những... mà còn...",
+   "vd": [
+    [
+     "这杯咖啡不但香，而且不太苦。",
+     "Zhè bēi kāfēi búdàn xiāng, érqiě bú tài kǔ.",
+     "Cốc cà phê này không những thơm mà còn không đắng lắm."
+    ]
+   ]
+  },
+  {
+   "t": "是……的",
+   "y": "nhấn mạnh thời gian, nơi chốn, cách làm của việc đã xảy ra",
+   "vd": [
+    [
+     "这种啤酒是我们自己做的。",
+     "Zhè zhǒng píjiǔ shì wǒmen zìjǐ zuò de.",
+     "Loại bia này là do chúng tôi tự làm."
+    ],
+    [
+     "你是怎么付款的？我是扫码付的。",
+     "Nǐ shì zěnme fùkuǎn de? Wǒ shì sǎo mǎ fù de.",
+     "Bạn thanh toán bằng cách nào? Tôi quét mã."
+    ]
+   ]
+  }
+ ],
+ "doc": {
+  "loai": "hoi-thoai",
+  "ten": "Ở quán bia",
+  "dong": [
+   [
+    "顾客",
+    "服务员，请给我菜单。",
+    "Fúwùyuán, qǐng gěi wǒ càidān.",
+    "Phục vụ ơi, cho tôi xin thực đơn."
+   ],
+   [
+    "服务员",
+    "好的。我们有十二种啤酒，都是自己做的。",
+    "Hǎo de. Wǒmen yǒu shí'èr zhǒng píjiǔ, dōu shì zìjǐ zuò de.",
+    "Vâng. Chúng tôi có 12 loại bia, đều là tự làm."
+   ],
+   [
+    "顾客",
+    "你推荐哪一种？",
+    "Nǐ tuījiàn nǎ yì zhǒng?",
+    "Bạn gợi ý loại nào?"
+   ],
+   [
+    "服务员",
+    "这种有点儿酸，味道很特别，不但女生喜欢，而且男生也喜欢。",
+    "Zhè zhǒng yǒudiǎnr suān, wèidào hěn tèbié, búdàn nǚshēng xǐhuan, érqiě nánshēng yě xǐhuan.",
+    "Loại này hơi chua, vị rất đặc biệt, không những nữ thích mà nam cũng thích."
+   ],
+   [
+    "顾客",
+    "好，我点一杯。还要两杯打包。",
+    "Hǎo, wǒ diǎn yì bēi. Hái yào liǎng bēi dǎbāo.",
+    "Được, tôi gọi một cốc. Lấy thêm hai cốc mang về."
+   ],
+   [
+    "服务员",
+    "今天打九折。一共一百零八块。",
+    "Jīntiān dǎ jiǔ zhé. Yígòng yìbǎi líng bā kuài.",
+    "Hôm nay giảm 10%. Tổng cộng 108 tệ."
+   ],
+   [
+    "顾客",
+    "可以扫码付款吗？",
+    "Kěyǐ sǎo mǎ fùkuǎn ma?",
+    "Quét mã thanh toán được không?"
+   ],
+   [
+    "服务员",
+    "可以。欢迎再来！",
+    "Kěyǐ. Huānyíng zài lái!",
+    "Được ạ. Mời bạn lần sau lại đến!"
+   ]
+  ],
+  "tu": [
+   [
+    "香",
+    "xiāng",
+    "hương",
+    "thơm"
+   ],
+   [
+    "特别",
+    "tèbié",
+    "đặc biệt",
+    "đặc biệt"
+   ],
+   [
+    "打九折",
+    "dǎ jiǔ zhé",
+    "đả cửu chiết",
+    "giảm 10% (trả 90%)"
+   ]
+  ]
+ },
+ "hoi": [
+  {
+   "c": "这家店有几种啤酒？是谁做的？",
+   "vi": "Quán này có mấy loại bia? Ai làm?",
+   "mau": [
+    "这家店有十二种啤酒，是他们自己做的。",
+    "Zhè jiā diàn yǒu shí'èr zhǒng píjiǔ, shì tāmen zìjǐ zuò de.",
+    "Quán này có 12 loại bia, là họ tự làm."
+   ]
+  },
+  {
+   "c": "服务员推荐的啤酒味道怎么样？",
+   "vi": "Loại bia phục vụ gợi ý có vị thế nào?",
+   "mau": [
+    "有点儿酸，味道很特别。",
+    "Yǒudiǎnr suān, wèidào hěn tèbié.",
+    "Hơi chua, vị rất đặc biệt."
+   ]
+  },
+  {
+   "c": "顾客点了几杯？打包了几杯？",
+   "vi": "Khách gọi mấy cốc? Mang về mấy cốc?",
+   "mau": [
+    "他点了一杯，打包了两杯。",
+    "Tā diǎnle yì bēi, dǎbāole liǎng bēi.",
+    "Khách gọi một cốc, mang về hai cốc."
+   ]
+  },
+  {
+   "c": "用“越来越”说一个你觉得有变化的事。",
+   "vi": "Dùng 越来越 nói về một điều bạn thấy đang thay đổi.",
+   "mau": [
+    "我的汉语越来越好了。",
+    "Wǒ de Hànyǔ yuè lái yuè hǎo le.",
+    "Tiếng Trung của tôi càng ngày càng tốt."
+   ]
+  },
+  {
+   "c": "用“不但……而且……”介绍一种你最喜欢的啤酒或咖啡。",
+   "vi": "Giới thiệu loại bia hoặc cà phê bạn thích nhất.",
+   "mau": [
+    "这种咖啡不但很香，而且有点儿甜。",
+    "Zhè zhǒng kāfēi búdàn hěn xiāng, érqiě yǒudiǎnr tián.",
+    "Loại cà phê này không những rất thơm mà còn hơi ngọt."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "c": "服务员，请给我____，我想点菜。",
+   "py": "Fúwùyuán, qǐng gěi wǒ ____, wǒ xiǎng diǎn cài.",
+   "o": [
+    [
+     "菜单",
+     "càidān"
+    ],
+    [
+     "味道",
+     "wèidào"
+    ],
+    [
+     "顾客",
+     "gùkè"
+    ],
+    [
+     "打折",
+     "dǎzhé"
+    ]
+   ],
+   "dung": "A",
+   "gt": "点菜 là gọi món, nên cần 菜单 (thái đơn), thực đơn."
+  },
+  {
+   "c": "这杯咖啡没放糖，有点儿____。",
+   "py": "Zhè bēi kāfēi méi fàng táng, yǒudiǎnr ____.",
+   "o": [
+    [
+     "酸",
+     "suān"
+    ],
+    [
+     "苦",
+     "kǔ"
+    ],
+    [
+     "香",
+     "xiāng"
+    ],
+    [
+     "贵",
+     "guì"
+    ]
+   ],
+   "dung": "B",
+   "gt": "糖 (táng) là đường. Không cho đường nên hơi đắng: 苦 (khổ)."
+  },
+  {
+   "c": "Câu nào dùng 越来越 đúng?",
+   "py": "",
+   "o": [
+    [
+     "顾客越来越多了。",
+     "Gùkè yuè lái yuè duō le."
+    ],
+    [
+     "越来越顾客多了。"
+    ],
+    [
+     "顾客多越来越了。"
+    ],
+    [
+     "顾客越多来越了。"
+    ]
+   ],
+   "dung": "A",
+   "gt": "Thứ tự là chủ ngữ + 越来越 + tính từ."
+  },
+  {
+   "c": "这种啤酒不但好喝，____很便宜。",
+   "py": "Zhè zhǒng píjiǔ búdàn hǎohē, ____ hěn piányi.",
+   "o": [
+    [
+     "就",
+     "jiù"
+    ],
+    [
+     "如果",
+     "rúguǒ"
+    ],
+    [
+     "而且",
+     "érqiě"
+    ],
+    [
+     "然后",
+     "ránhòu"
+    ]
+   ],
+   "dung": "C",
+   "gt": "不但 đi thành cặp với 而且: không những... mà còn..."
+  },
+  {
+   "c": "“Tôi thanh toán bằng cách quét mã.” dùng 是……的 thế nào?",
+   "py": "",
+   "o": [
+    [
+     "我扫码是付的。"
+    ],
+    [
+     "是我扫码付款。"
+    ],
+    [
+     "我付是扫码的。"
+    ],
+    [
+     "我是扫码付的。",
+     "Wǒ shì sǎo mǎ fù de."
+    ]
+   ],
+   "dung": "D",
+   "gt": "是 đứng trước phần cần nhấn mạnh (扫码), 的 đứng cuối câu."
+  }
+ ]
+}

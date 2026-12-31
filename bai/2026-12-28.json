@@ -1,0 +1,376 @@
+{
+ "ngay": "2026-12-28",
+ "chu_de": "Cuộc sống hằng ngày",
+ "on": [
+  {
+   "c": "Dùng 又……又…… nói về cốc cà phê sáng nay.",
+   "vi": "",
+   "mau": [
+    "今天早上的咖啡又香又好喝。",
+    "Jīntiān zǎoshang de kāfēi yòu xiāng yòu hǎohē.",
+    "Cà phê sáng nay vừa thơm vừa ngon."
+   ]
+  },
+  {
+   "c": "你早上饿不饿？早饭吃了什么？",
+   "vi": "Buổi sáng bạn có đói không? Bữa sáng bạn đã ăn gì?",
+   "mau": [
+    "我早上很饿，吃了一个面包。",
+    "Wǒ zǎoshang hěn è, chīle yí ge miànbāo.",
+    "Buổi sáng tôi rất đói, đã ăn một cái bánh mì."
+   ]
+  }
+ ],
+ "tu": [
+  [
+   "闹钟",
+   "nàozhōng",
+   "náo chung",
+   "đồng hồ báo thức"
+  ],
+  [
+   "刷牙",
+   "shuā yá",
+   "loát nha",
+   "đánh răng"
+  ],
+  [
+   "洗澡",
+   "xǐ zǎo",
+   "tẩy táo",
+   "tắm"
+  ],
+  [
+   "准时",
+   "zhǔnshí",
+   "chuẩn thời",
+   "đúng giờ"
+  ],
+  [
+   "迟到",
+   "chídào",
+   "trì đáo",
+   "đến muộn"
+  ],
+  [
+   "堵车",
+   "dǔ chē",
+   "đổ xa",
+   "tắc đường"
+  ],
+  [
+   "骑",
+   "qí",
+   "kỵ",
+   "đi, cưỡi (xe máy, xe đạp)"
+  ],
+  [
+   "摩托车",
+   "mótuōchē",
+   "ma thác xa",
+   "xe máy"
+  ],
+  [
+   "办公室",
+   "bàngōngshì",
+   "biện công thất",
+   "văn phòng"
+  ],
+  [
+   "检查",
+   "jiǎnchá",
+   "kiểm tra",
+   "kiểm tra"
+  ],
+  [
+   "水泵",
+   "shuǐbèng",
+   "thủy bơm",
+   "máy bơm nước"
+  ],
+  [
+   "下班",
+   "xià bān",
+   "hạ ban",
+   "tan làm"
+  ]
+ ],
+ "ngu_phap": [
+  {
+   "t": "先……然后……",
+   "y": "trước tiên... sau đó...",
+   "vd": [
+    [
+     "我先刷牙，然后洗澡。",
+     "Wǒ xiān shuā yá, ránhòu xǐ zǎo.",
+     "Tôi đánh răng trước, sau đó tắm."
+    ]
+   ]
+  },
+  {
+   "t": "一……就……",
+   "y": "hễ... là..., vừa... là...",
+   "vd": [
+    [
+     "闹钟一响，我就起来。",
+     "Nàozhōng yì xiǎng, wǒ jiù qǐlai.",
+     "Chuông báo thức vừa reo là tôi dậy."
+    ]
+   ]
+  },
+  {
+   "t": "除了……以外，还……",
+   "y": "ngoài... ra, còn...",
+   "vd": [
+    [
+     "除了检查水泵以外，我还要回复文件。",
+     "Chúle jiǎnchá shuǐbèng yǐwài, wǒ hái yào huífù wénjiàn.",
+     "Ngoài kiểm tra máy bơm, tôi còn phải trả lời văn bản."
+    ]
+   ]
+  }
+ ],
+ "doc": {
+  "loai": "doc-hieu",
+  "ten": "Một ngày của tôi",
+  "dong": [
+   [
+    "",
+    "我每天早上六点半闹钟一响就起来，先刷牙，然后喝一杯咖啡。",
+    "Wǒ měitiān zǎoshang liù diǎn bàn nàozhōng yì xiǎng jiù qǐlai, xiān shuā yá, ránhòu hē yì bēi kāfēi.",
+    "Mỗi sáng 6 giờ rưỡi chuông vừa reo là tôi dậy, đánh răng trước, sau đó uống một cốc cà phê."
+   ],
+   [
+    "",
+    "七点我骑摩托车去公司。",
+    "Qī diǎn wǒ qí mótuōchē qù gōngsī.",
+    "7 giờ tôi đi xe máy đến công ty."
+   ],
+   [
+    "",
+    "路上有时候堵车，可是我从来不迟到，因为我很准时。",
+    "Lùshang yǒu shíhou dǔ chē, kěshì wǒ cónglái bù chídào, yīnwèi wǒ hěn zhǔnshí.",
+    "Trên đường đôi khi tắc, nhưng tôi chưa bao giờ đến muộn, vì tôi rất đúng giờ."
+   ],
+   [
+    "",
+    "到了办公室，我先检查水泵的情况，然后回复文件。",
+    "Dàole bàngōngshì, wǒ xiān jiǎnchá shuǐbèng de qíngkuàng, ránhòu huífù wénjiàn.",
+    "Đến văn phòng, tôi kiểm tra tình hình máy bơm trước, rồi trả lời văn bản."
+   ],
+   [
+    "",
+    "除了上班以外，我晚上还要去酒吧看看。",
+    "Chúle shàng bān yǐwài, wǒ wǎnshang hái yào qù jiǔbā kànkan.",
+    "Ngoài đi làm, buổi tối tôi còn phải ghé quán bia xem."
+   ],
+   [
+    "",
+    "下班以后我很累，可是很开心。",
+    "Xià bān yǐhòu wǒ hěn lèi, kěshì hěn kāixīn.",
+    "Tan làm tôi rất mệt, nhưng rất vui."
+   ]
+  ],
+  "tu": [
+   [
+    "响",
+    "xiǎng",
+    "hưởng",
+    "reo, kêu"
+   ],
+   [
+    "回复",
+    "huífù",
+    "hồi phục",
+    "trả lời"
+   ],
+   [
+    "文件",
+    "wénjiàn",
+    "văn kiện",
+    "văn bản, tài liệu"
+   ],
+   [
+    "从来不",
+    "cónglái bù",
+    "tòng lai bất",
+    "chưa bao giờ, không bao giờ"
+   ],
+   [
+    "情况",
+    "qíngkuàng",
+    "tình huống",
+    "tình hình"
+   ],
+   [
+    "酒吧",
+    "jiǔbā",
+    "tửu ba",
+    "quán bia, quán bar"
+   ]
+  ]
+ },
+ "hoi": [
+  {
+   "c": "他每天几点起来？",
+   "vi": "Mỗi ngày người đó dậy lúc mấy giờ?",
+   "mau": [
+    "他每天六点半起来。",
+    "Tā měitiān liù diǎn bàn qǐlai.",
+    "Mỗi ngày người đó dậy lúc 6 giờ rưỡi."
+   ]
+  },
+  {
+   "c": "他怎么去公司？",
+   "vi": "Người đó đến công ty bằng gì?",
+   "mau": [
+    "他骑摩托车去公司。",
+    "Tā qí mótuōchē qù gōngsī.",
+    "Người đó đi xe máy đến công ty."
+   ]
+  },
+  {
+   "c": "他为什么从来不迟到？",
+   "vi": "Vì sao người đó không bao giờ đến muộn?",
+   "mau": [
+    "因为他很准时。",
+    "Yīnwèi tā hěn zhǔnshí.",
+    "Vì người đó rất đúng giờ."
+   ]
+  },
+  {
+   "c": "到了办公室，他先做什么，然后做什么？",
+   "vi": "Đến văn phòng, người đó làm gì trước, làm gì sau?",
+   "mau": [
+    "他先检查水泵的情况，然后回复文件。",
+    "Tā xiān jiǎnchá shuǐbèng de qíngkuàng, ránhòu huífù wénjiàn.",
+    "Người đó kiểm tra tình hình máy bơm trước, rồi trả lời văn bản."
+   ]
+  },
+  {
+   "c": "除了上班以外，你每天还做什么？",
+   "vi": "Ngoài đi làm, mỗi ngày bạn còn làm gì?",
+   "mau": [
+    "除了上班以外，我每天还学习汉语。",
+    "Chúle shàng bān yǐwài, wǒ měitiān hái xuéxí Hànyǔ.",
+    "Ngoài đi làm, mỗi ngày tôi còn học tiếng Trung."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "c": "路上____，所以我迟到了。",
+   "py": "Lùshang ____, suǒyǐ wǒ chídào le.",
+   "o": [
+    [
+     "准时",
+     "zhǔnshí"
+    ],
+    [
+     "堵车",
+     "dǔ chē"
+    ],
+    [
+     "刷牙",
+     "shuā yá"
+    ],
+    [
+     "洗澡",
+     "xǐ zǎo"
+    ]
+   ],
+   "dung": "B",
+   "gt": "堵车 (đổ xa) là tắc đường, đúng lý do đến muộn."
+  },
+  {
+   "c": "我每天____摩托车去公司。",
+   "py": "Wǒ měitiān ____ mótuōchē qù gōngsī.",
+   "o": [
+    [
+     "坐",
+     "zuò"
+    ],
+    [
+     "开",
+     "kāi"
+    ],
+    [
+     "骑",
+     "qí"
+    ],
+    [
+     "走",
+     "zǒu"
+    ]
+   ],
+   "dung": "C",
+   "gt": "Xe phải ngồi dạng chân như xe máy, xe đạp thì dùng 骑 (kỵ). 开 dùng cho lái ô tô, 坐 là đi nhờ xe, đi tàu xe."
+  },
+  {
+   "c": "Câu nào đúng với 先……然后……?",
+   "py": "",
+   "o": [
+    [
+     "我先刷牙，然后吃早饭。",
+     "Wǒ xiān shuā yá, ránhòu chī zǎofàn."
+    ],
+    [
+     "我然后刷牙，先吃早饭。"
+    ],
+    [
+     "先我刷牙然后，吃早饭。"
+    ],
+    [
+     "我刷牙先，吃早饭然后。"
+    ]
+   ],
+   "dung": "A",
+   "gt": "先 đứng sau chủ ngữ, trước động từ thứ nhất. 然后 mở đầu việc thứ hai."
+  },
+  {
+   "c": "“Chuông báo thức vừa reo là tôi dậy.” nói thế nào?",
+   "py": "",
+   "o": [
+    [
+     "闹钟就响，我一起来。"
+    ],
+    [
+     "闹钟一响，我就起来。",
+     "Nàozhōng yì xiǎng, wǒ jiù qǐlai."
+    ],
+    [
+     "一闹钟响，就我起来。"
+    ],
+    [
+     "闹钟响一，我起来就。"
+    ]
+   ],
+   "dung": "B",
+   "gt": "一 và 就 đều đứng ngay trước động từ, sau chủ ngữ của từng vế."
+  },
+  {
+   "c": "除了检查水泵以外，我____要回复文件。",
+   "py": "Chúle jiǎnchá shuǐbèng yǐwài, wǒ ____ yào huífù wénjiàn.",
+   "o": [
+    [
+     "就",
+     "jiù"
+    ],
+    [
+     "先",
+     "xiān"
+    ],
+    [
+     "一",
+     "yī"
+    ],
+    [
+     "还",
+     "hái"
+    ]
+   ],
+   "dung": "D",
+   "gt": "除了……以外，还…… là ngoài việc này ra còn việc khác nữa."
+  }
+ ]
+}

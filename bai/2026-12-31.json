@@ -1,0 +1,280 @@
+{
+ "ngay": "2026-12-31",
+ "chu_de": "Công việc và học tập",
+ "on": [
+  {
+   "c": "你去过哪些国家？",
+   "vi": "Bạn đã từng đến những nước nào?",
+   "mau": [
+    "我去过泰国，没去过日本。",
+    "Wǒ qùguo Tàiguó, méi qùguo Rìběn.",
+    "Tôi từng đến Thái Lan, chưa đến Nhật Bản."
+   ]
+  },
+  {
+   "c": "新年你打算做什么？",
+   "vi": "Năm mới bạn dự định làm gì?",
+   "mau": [
+    "新年我打算多学汉语。",
+    "Xīnnián wǒ dǎsuàn duō xué Hànyǔ.",
+    "Năm mới tôi dự định học tiếng Trung nhiều hơn."
+   ]
+  },
+  {
+   "c": "Dùng 虽然……但是…… nói về công việc năm nay.",
+   "vi": "",
+   "mau": [
+    "虽然今年工作很忙，但是我学到了很多。",
+    "Suīrán jīnnián gōngzuò hěn máng, dànshì wǒ xuédàole hěn duō.",
+    "Tuy năm nay công việc rất bận nhưng tôi học được nhiều điều."
+   ]
+  }
+ ],
+ "tu": [
+  [
+   "设备",
+   "shèbèi",
+   "thiết bị",
+   "thiết bị"
+  ],
+  [
+   "电机",
+   "diànjī",
+   "điện cơ",
+   "động cơ điện"
+  ],
+  [
+   "故障",
+   "gùzhàng",
+   "cố chướng",
+   "sự cố, hỏng hóc"
+  ],
+  [
+   "维修",
+   "wéixiū",
+   "duy tu",
+   "sửa chữa"
+  ],
+  [
+   "保养",
+   "bǎoyǎng",
+   "bảo dưỡng",
+   "bảo dưỡng"
+  ],
+  [
+   "安装",
+   "ānzhuāng",
+   "an trang",
+   "lắp đặt"
+  ],
+  [
+   "设计",
+   "shèjì",
+   "thiết kế",
+   "thiết kế"
+  ],
+  [
+   "控制柜",
+   "kòngzhìguì",
+   "khống chế quỹ",
+   "tủ điều khiển"
+  ],
+  [
+   "电压",
+   "diànyā",
+   "điện áp",
+   "điện áp"
+  ],
+  [
+   "自动化",
+   "zìdònghuà",
+   "tự động hóa",
+   "tự động hóa"
+  ],
+  [
+   "报告",
+   "bàogào",
+   "báo cáo",
+   "báo cáo"
+  ],
+  [
+   "会议",
+   "huìyì",
+   "hội nghị",
+   "cuộc họp"
+  ]
+ ],
+ "ngu_phap": [
+  {
+   "t": "把 + tân ngữ + động từ + kết quả",
+   "y": "đưa tân ngữ lên trước để nhấn kết quả",
+   "vd": [
+    [
+     "我把水泵修好了。",
+     "Wǒ bǎ shuǐbèng xiūhǎo le.",
+     "Tôi đã sửa xong máy bơm."
+    ],
+    [
+     "请把报告发给我。",
+     "Qǐng bǎ bàogào fā gěi wǒ.",
+     "Hãy gửi báo cáo cho tôi."
+    ]
+   ]
+  },
+  {
+   "t": "被",
+   "y": "bị, được (câu bị động)",
+   "vd": [
+    [
+     "电机被烧坏了。",
+     "Diànjī bèi shāohuài le.",
+     "Động cơ bị cháy hỏng rồi."
+    ]
+   ]
+  },
+  {
+   "t": "只要……就……",
+   "y": "chỉ cần... là...",
+   "vd": [
+    [
+     "只要按时保养，设备就很少出故障。",
+     "Zhǐyào ànshí bǎoyǎng, shèbèi jiù hěn shǎo chū gùzhàng.",
+     "Chỉ cần bảo dưỡng đúng hạn, thiết bị sẽ ít gặp sự cố."
+    ]
+   ]
+  }
+ ],
+ "doc": {
+  "loai": "hoi-thoai",
+  "ten": "Ở trạm bơm",
+  "dong": [
+   [
+    "经理",
+    "三号水泵怎么了？",
+    "Sān hào shuǐbèng zěnme le?",
+    "Máy bơm số 3 làm sao thế?"
+   ],
+   [
+    "工程师",
+    "电机出故障了，电压不稳定，电机被烧坏了。",
+    "Diànjī chū gùzhàng le, diànyā bù wěndìng, diànjī bèi shāohuài le.",
+    "Động cơ gặp sự cố, điện áp không ổn định, động cơ bị cháy hỏng."
+   ],
+   [
+    "经理",
+    "什么时候能修好？",
+    "Shénme shíhou néng xiūhǎo?",
+    "Khi nào sửa xong được?"
+   ],
+   [
+    "工程师",
+    "我们已经把新电机安装好了，下午就能用。",
+    "Wǒmen yǐjīng bǎ xīn diànjī ānzhuāng hǎo le, xiàwǔ jiù néng yòng.",
+    "Chúng tôi đã lắp xong động cơ mới, chiều là dùng được."
+   ],
+   [
+    "经理",
+    "太好了。以后怎么办？",
+    "Tài hǎo le. Yǐhòu zěnme bàn?",
+    "Tốt quá. Sau này thì làm thế nào?"
+   ],
+   [
+    "工程师",
+    "我打算重新设计控制柜，用自动化系统。只要电压有问题，系统就会自动停机。",
+    "Wǒ dǎsuàn chóngxīn shèjì kòngzhìguì, yòng zìdònghuà xìtǒng. Zhǐyào diànyā yǒu wèntí, xìtǒng jiù huì zìdòng tíngjī.",
+    "Tôi dự định thiết kế lại tủ điều khiển, dùng hệ thống tự động hóa. Chỉ cần điện áp có vấn đề là hệ thống tự động dừng máy."
+   ],
+   [
+    "经理",
+    "好主意！请把报告写好，明天会议上讨论。",
+    "Hǎo zhǔyi! Qǐng bǎ bàogào xiěhǎo, míngtiān huìyì shang tǎolùn.",
+    "Ý hay! Hãy viết xong báo cáo, mai thảo luận trong cuộc họp."
+   ]
+  ],
+  "tu": [
+   [
+    "烧",
+    "shāo",
+    "thiêu",
+    "cháy"
+   ],
+   [
+    "按时",
+    "ànshí",
+    "án thời",
+    "đúng hạn"
+   ],
+   [
+    "稳定",
+    "wěndìng",
+    "ổn định",
+    "ổn định"
+   ],
+   [
+    "系统",
+    "xìtǒng",
+    "hệ thống",
+    "hệ thống"
+   ],
+   [
+    "停机",
+    "tíngjī",
+    "đình cơ",
+    "dừng máy"
+   ],
+   [
+    "讨论",
+    "tǎolùn",
+    "thảo luận",
+    "thảo luận"
+   ]
+  ]
+ },
+ "hoi": [
+  {
+   "c": "三号水泵出了什么问题？",
+   "vi": "Máy bơm số 3 gặp vấn đề gì?",
+   "mau": [
+    "电压不稳定，电机被烧坏了。",
+    "Diànyā bù wěndìng, diànjī bèi shāohuài le.",
+    "Điện áp không ổn định, động cơ bị cháy hỏng."
+   ]
+  },
+  {
+   "c": "新电机什么时候能用？",
+   "vi": "Động cơ mới khi nào dùng được?",
+   "mau": [
+    "新电机下午就能用。",
+    "Xīn diànjī xiàwǔ jiù néng yòng.",
+    "Động cơ mới chiều là dùng được."
+   ]
+  },
+  {
+   "c": "工程师打算怎么做？",
+   "vi": "Kỹ sư dự định làm thế nào?",
+   "mau": [
+    "他打算重新设计控制柜，用自动化系统。",
+    "Tā dǎsuàn chóngxīn shèjì kòngzhìguì, yòng zìdònghuà xìtǒng.",
+    "Kỹ sư dự định thiết kế lại tủ điều khiển, dùng hệ thống tự động hóa."
+   ]
+  },
+  {
+   "c": "用“把”说一件你昨天做完的工作。",
+   "vi": "Dùng 把 nói một việc bạn đã làm xong hôm qua.",
+   "mau": [
+    "我昨天把报告写好了。",
+    "Wǒ zuótiān bǎ bàogào xiěhǎo le.",
+    "Hôm qua tôi đã viết xong báo cáo."
+   ]
+  },
+  {
+   "c": "用“只要……就……”说一个保养设备的经验。",
+   "vi": "Dùng 只要……就…… nói một kinh nghiệm bảo dưỡng thiết bị.",
+   "mau": [
+    "只要每个月检查一次，水泵就不容易坏。",
+    "Zhǐyào měi ge yuè jiǎnchá yí cì, shuǐbèng jiù bù róngyì huài.",
+    "Chỉ cần mỗi tháng kiểm tra một lần, máy bơm sẽ khó hỏng."
+   ]
+  }
+ ]
+}

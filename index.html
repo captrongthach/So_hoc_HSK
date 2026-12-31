@@ -181,6 +181,8 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
 @media(max-width:360px){nav a{padding-inline:1px;font-size:12px;letter-spacing:-.2px}}
 #upd{padding-top:12px}#upd .btn{width:100%;max-width:820px;display:block;margin:0 auto}
 #mq{width:100%}.mc .hv{text-align:center}
+.dg{display:flex;flex-direction:column;gap:12px}.dg+.dg{border-top:1px solid var(--line);padding-top:16px}#daily h3{font-size:16px}
+.dpy{color:var(--accent);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -207,6 +209,11 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
   <div>
     <p class="muted small" id="todayDate"></p>
     <h1 id="greet">Hôm nay học gì?</h1>
+  </div>
+  <div class="panel">
+    <h2>Bài hằng ngày</h2>
+    <p id="dHome" class="muted"></p>
+    <div class="row"><button class="btn" id="dGo" type="button" hidden></button><button class="btn" id="dQuiz" type="button" hidden></button><a class="btn ghost" href="#bai-hang-ngay" style="text-decoration:none;display:inline-flex;align-items:center">Các bài trước</a></div>
   </div>
   <div class="panel">
     <div class="stats">
@@ -279,6 +286,9 @@ button.opt{background:var(--paper);color:var(--ink);text-align:left;width:100%}b
   <div id="gram"></div>
 </section>
 
+<section class="view" id="v-bai-hang-ngay" hidden>
+  <div id="daily"></div>
+</section>
 <section class="view" id="v-thi-thu" hidden>
   <div>
     <h1>Đề thi thử HSK 4</h1>
@@ -1802,11 +1812,11 @@ const today=()=>dkey(new Date());
 const L=["A","B","C","D","E","F"];
 
 /* ========== store: db when signed in, else this browser ========== */
-const S={gram:{},mind:{},cards:{},days:{},tests:[],settings:{newPerDay:15},ready:false,mode:"loading"};
+const S={daily:{},gram:{},mind:{},cards:{},days:{},tests:[],settings:{newPerDay:15},ready:false,mode:"loading"};
 let db=null,uid=null,base=null;
 const LS="hsk-app-v1";
-function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||"{}");Object.assign(S.cards,o.cards||{});Object.assign(S.days,o.days||{});Object.assign(S.gram,o.gram||{});Object.assign(S.mind,o.mind||{});S.tests=o.tests||[];Object.assign(S.settings,o.settings||{})}catch(e){}}
-function lsSave(){if(S.mode!=="local")return;try{localStorage.setItem(LS,JSON.stringify({gram:S.gram,mind:S.mind,cards:S.cards,days:S.days,tests:S.tests,settings:S.settings}))}catch(e){}}
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||"{}");Object.assign(S.cards,o.cards||{});Object.assign(S.days,o.days||{});Object.assign(S.gram,o.gram||{});Object.assign(S.daily,o.daily||{});Object.assign(S.mind,o.mind||{});S.tests=o.tests||[];Object.assign(S.settings,o.settings||{})}catch(e){}}
+function lsSave(){if(S.mode!=="local")return;try{localStorage.setItem(LS,JSON.stringify({daily:S.daily,gram:S.gram,mind:S.mind,cards:S.cards,days:S.days,tests:S.tests,settings:S.settings}))}catch(e){}}
 function setSync(t){$("#sync").textContent=t}
 
 async function saveCard(id){const c=S.cards[id];if(S.mode==="db"){try{await base.collection("cards").doc("w"+id).set(c)}catch(e){setSync("Chưa lưu được, kiểm tra mạng")}}else lsSave()}
@@ -1827,7 +1837,7 @@ function boot(){
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!inSession)renderAll()});
 
 /* ========== move progress between devices ========== */
-function exportCode(){return JSON.stringify({v:1,gram:S.gram,mind:S.mind,cards:S.cards,days:S.days,tests:S.tests,settings:S.settings})}
+function exportCode(){return JSON.stringify({v:1,daily:S.daily,gram:S.gram,mind:S.mind,cards:S.cards,days:S.days,tests:S.tests,settings:S.settings})}
 function importCode(t){
   const o=JSON.parse(t),num=x=>typeof x==="number"&&isFinite(x);
   if(!o||o.v!==1||typeof o.cards!=="object")throw new Error("bad");
@@ -1836,7 +1846,7 @@ function importCode(t){
   const pick=(src,ids)=>{const r={};ids.forEach(id=>{const c=(src||{})[id];if(c&&["lv","ok","at","due"].every(k=>num(c[k])))r[id]={lv:Math.max(0,Math.min(GWAIT.length,Math.round(c.lv))),ok:c.ok,at:c.at,due:c.due}});return r};
   Object.keys(o.days||{}).forEach(k=>{const d=o.days[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&num(d.rev))days[k]={rev:d.rev,nw:+d.nw||0,ok:+d.ok||0,qk:+d.qk||0,gr:+d.gr||0}});
   const tests=(o.tests||[]).filter(x=>["at","total","l","r","w"].every(k=>num(x[k])));
-  S.cards=cards;S.days=days;S.gram=pick(o.gram,G.map(g=>g.id));S.mind=pick(o.mind,MM.map(m=>m[0]));S.tests=tests;
+  S.cards=cards;S.days=days;S.daily={};Object.keys(o.daily||{}).forEach(k=>{const c=o.daily[k];if(okDay(k)&&c)S.daily[k]={r:c.r?1:0,q:/^[A-D-]{0,10}$/.test(c.q)?c.q:"",ok:+c.ok||0,at:+c.at||0}});S.gram=pick(o.gram,G.map(g=>g.id));S.mind=pick(o.mind,MM.map(m=>m[0]));S.tests=tests;
   if(o.settings&&num(o.settings.newPerDay))S.settings.newPerDay=o.settings.newPerDay;if(o.settings&&TOPICS.some(t=>t[0]===o.settings.topic))S.settings.topic=o.settings.topic;
   lsSave();syncSettingsUI();renderAll();return Object.keys(cards).length;
 }
@@ -1916,6 +1926,7 @@ function renderHome(){
   $("#gHome").innerHTML=`Đã học ${G.filter(g=>S.gram[g.id]).length}/${G.length} điểm`+(gd?`, ${gd} điểm cần ôn lại`:"")+(gn?`. Tiếp theo: <b class="zh">${esc(gn.t)}</b>`:".");
   $("#goGram").hidden=!gn;
   $("#mHome").textContent=`Một chữ gốc ghép thành nhiều từ, ví dụ 电: 电脑, 电话, 电池. Đã học ${MM.filter(m=>S.mind[m[0]]).length}/${MM.length} giản đồ.`;
+  dHome();
   const doneToday=(S.days[today()]||{}).rev||0;
   $("#greet").textContent=due+nw===0?(doneToday?"Xong bài hôm nay. 做得好！":"Hôm nay không có thẻ cần ôn."):doneToday?`Còn ${due+nw} thẻ nữa là xong hôm nay.`:`Hôm nay có ${due+nw} thẻ chờ anh.`;
   const b=$("#goStudy");b.disabled=due+nw===0;b.textContent=doneToday&&due+nw?"Ôn tiếp":"Bắt đầu ôn thẻ";
@@ -2199,6 +2210,108 @@ $("#mind").addEventListener("click",e=>{
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tomind]");if(b){M.want=b.dataset.tomind;location.hash="gian-do"}});
 const mindLink=i=>mRoots(V[i][0]).slice(0,2).map(m=>`<button class="spk" type="button" data-tomind="${m[0]}">Giản đồ ${m[0]}</button>`).join("");
 
+/* ========== Bài hằng ngày: nội dung nằm ở bai/<ngày>.json, bài mới không cần đổi trang này ========== */
+const DB={list:null,les:{},id:null,want:null,err:"",show:{},open:{},hide:false,busy:false};
+const DCK="hsk-bai";
+const okDay=d=>/^\d{4}-\d\d-\d\d$/.test(d);
+const dName=(d,l)=>{const p=d.split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("vi-VN",l?{weekday:"long",day:"numeric",month:"numeric"}:{weekday:"short",day:"numeric",month:"numeric"})};
+// giữ bản đã tải để mất mạng vẫn mở được; chỉ giữ 14 bài gần nhất
+try{const o=JSON.parse(localStorage.getItem(DCK)||"{}");if(Array.isArray(o.list))DB.list=o.list;if(o.les)DB.les=o.les}catch(e){}
+function dCache(){const les={};Object.keys(DB.les).sort().slice(-14).forEach(k=>{les[k]=DB.les[k]});try{localStorage.setItem(DCK,JSON.stringify({list:DB.list,les}))}catch(e){}}
+async function dGet(f){const r=await fetch("bai/"+f+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+async function dLoad(){
+  if(DB.busy)return;DB.busy=true;
+  try{const l=await dGet("danh-sach.json");DB.list=l.filter(x=>Array.isArray(x)&&okDay(x[0]));DB.err="";dCache()}
+  catch(e){DB.err="Chưa tải được bài mới, kiểm tra mạng rồi mở lại."}
+  DB.busy=false;if(S.ready)renderHome();if(view==="bai-hang-ngay"){if(DB.id)dFetch(DB.id);else renderDaily()}
+}
+// bài đã lưu nhưng quiz mới lên sau thì phải tải lại
+async function dFetch(id){
+  const x=(DB.list||[]).find(l=>l[0]===id),h=DB.les[id];
+  if(h&&x&&(h.quiz||[]).length===x[3]&&(h.tu||[]).length===x[2]&&DB.fresh&&DB.fresh[id])return;
+  try{const n=await dGet(id+".json"),ch=JSON.stringify(n)!==JSON.stringify(h);DB.les[id]=n;(DB.fresh=DB.fresh||{})[id]=1;DB.err="";dCache();if(ch&&DB.id===id&&view==="bai-hang-ngay")renderDaily()}
+  catch(e){if(!h){DB.err="Chưa tải được bài này, kiểm tra mạng rồi thử lại.";if(DB.id===id)renderDaily()}}
+}
+const dRec=id=>S.daily[id]||{};
+const dAns=id=>(dRec(id).q||"").split("").filter(c=>c!=="-").length;
+const dDone=x=>(!x[2]||dRec(x[0]).r)&&(!x[3]||dAns(x[0])>=x[3]);
+function dState(x){
+  const r=dRec(x[0]),a=[];
+  if(x[2])a.push(r.r?"đã học":"chưa học bài");
+  if(x[3])a.push(dAns(x[0])>=x[3]?`quiz đúng ${r.ok||0}/${x[3]}`:dAns(x[0])?`quiz đang làm ${dAns(x[0])}/${x[3]}`:"chưa làm quiz");
+  return a.join(", ")}
+function dHome(){
+  const el=$("#dHome"),l=DB.list,b=$("#dGo"),q=$("#dQuiz");if(!el)return;b.hidden=q.hidden=true;
+  if(!l){el.textContent=DB.err||"Đang tải bài…";return}
+  const t=l.find(x=>x[0]===today());
+  if(t){
+    el.innerHTML=`Hôm nay: <b>${esc(t[1])}</b>, ${dState(t)}.`+(t[3]?"":" Quiz lên lúc khoảng 22 giờ.");
+    if(t[2]){b.hidden=false;b.dataset.d=t[0];b.textContent=dRec(t[0]).r?"Xem lại bài":"Học bài hôm nay"}
+    if(t[3]){q.hidden=false;q.dataset.d=t[0];q.textContent=dAns(t[0])>=t[3]?"Xem lại quiz":"Làm quiz"}
+  }else{
+    const p=l.find(x=>!dDone(x));
+    el.innerHTML=(new Date().getHours()<7?"Bài hôm nay lên lúc khoảng 6 giờ 45. ":"Chưa có bài của hôm nay. ")+(p?`Bài còn dở gần nhất: <b>${esc(p[1])}</b> (${dName(p[0])}).`:"");
+    if(p){b.hidden=false;b.dataset.d=p[0];b.textContent="Mở bài này"}
+  }
+}
+const dSay=(t,l)=>`<button class="spk" type="button" data-dsay="${esc(t)}" aria-label="Nghe: ${esc(l||t)}">🔊</button>`;
+const dEx=x=>`<div class="gx"><div><p class="zh z">${esc(x[0])}</p><p class="p">${esc(x[1])}</p><p class="muted">${esc(x[2])}</p></div>${dSay(x[0])}</div>`;
+const dWords=l=>`<div class="ql${DB.hide?" hide":""}">${l.map((w,i)=>`<button type="button" data-dw="${esc(w[0])}"><span class="h">${esc(w[0])}</span><span class="m"><span class="p">${esc(w[1])}</span><span><i class="hv">${esc(w[2])}</i> · ${esc(w[3])}</span></span></button>`).join("")}</div>`;
+const dAsk=(l,k)=>l.map((h,i)=>`<div class="q"><span class="qn">${i+1}</span><div class="qb"><p class="zh">${esc(h.c)}</p>${h.vi?`<p class="small muted">${esc(h.vi)}</p>`:""}${DB.open[k+i]?`<div class="explain"><div class="gx" style="border:0;padding:0"><div><p class="zh z">${esc(h.mau[0])}</p><p class="p">${esc(h.mau[1])}</p><p>${esc(h.mau[2])}</p></div>${dSay(h.mau[0])}</div></div>`:`<div><button type="button" class="spk" data-dopen="${k+i}">Xem câu mẫu</button></div>`}</div></div>`).join("");
+function dQuiz(b){
+  const z=b.quiz||[],id=b.ngay,r=dRec(id),q=r.q||"",n=dAns(id);
+  if(!z.length)return b.tu?`<div class="panel" id="dq"><h2>Quiz trước khi ngủ</h2><p class="muted">Quiz của bài này lên lúc khoảng 22 giờ. Mở lại trang là thấy.</p></div>`:"";
+  return `<div class="panel" id="dq"><h2>Quiz trước khi ngủ</h2>${z.map((x,i)=>{
+    const a=q[i]&&q[i]!=="-"?q[i]:"";
+    return `<div class="q"><span class="qn">${i+1}</span><div class="qb"><p class="zh">${esc(x.c).replace(/_{2,}/g,"＿＿")}</p>${x.py?`<p class="dpy">${esc(x.py).replace(/_{2,}/g,"＿＿")}</p>`:""}<div class="opts">${x.o.map((o,k)=>`<button type="button" class="opt ${a?(L[k]===x.dung?"right":L[k]===a?"wrong":""):""}" data-dq="${i}" data-k="${L[k]}" ${a?"disabled":""}><span class="l">${L[k]}</span><span><span class="zh">${esc(o[0])}</span>${o[1]&&(x.py||a)?` <span class="small muted">${esc(o[1])}</span>`:""}</span></button>`).join("")}</div>${a?`<div class="explain"><b>${a===x.dung?"Đúng rồi.":"Chưa đúng, đáp án là "+x.dung+"."}</b> ${esc(x.gt)}</div>`:""}</div></div>`}).join("")}
+  ${n>=z.length?`<div class="done"><h2>Đúng ${r.ok}/${z.length} câu</h2><p class="muted">${r.ok===z.length?"很好！ 晚安！":"Đọc lại phần giải thích ở câu sai nhé. 晚安！"}</p><div class="row" style="justify-content:center"><button class="btn ghost" type="button" data-dredo="1">Làm lại</button></div></div>`:""}</div>`}
+function renderDaily(){
+  const el=$("#daily");
+  if(!DB.id){
+    const l=DB.list;
+    el.innerHTML=`<div class="gcol"><div><h1>Bài hằng ngày</h1><p class="muted">Bài mới lên mỗi sáng khoảng 6 giờ 45, quiz lên khoảng 22 giờ.</p></div>${DB.err?`<p class="note">${esc(DB.err)} <button class="spk" type="button" data-dre="1">Thử lại</button></p>`:""}
+    ${l&&l.length?`<div class="panel gl">${l.map(x=>`<button type="button" data-d="${x[0]}"><span class="m"><span class="t">${esc(x[1])}</span><span class="small muted">${x[0]===today()?"Hôm nay":dName(x[0])}: ${dState(x)}</span></span><span class="pill ${dDone(x)?"mas":S.daily[x[0]]?"lrn":"new"}">${dDone(x)?"Xong":S.daily[x[0]]?"Còn dở":"Mới"}</span></button>`).join("")}</div>`:DB.err?"":`<p class="muted">Đang tải bài…</p>`}</div>`;
+    return}
+  const b=DB.les[DB.id];
+  const top=`<div class="row"><button class="spk" type="button" data-dback="1">← Các bài</button><span class="small muted">${dName(DB.id,1)}</span></div>`;
+  if(!b){el.innerHTML=`<div class="gcol">${top}<p class="${DB.err?"note":"muted"}">${DB.err?esc(DB.err)+' <button class="spk" type="button" data-dre="1">Thử lại</button>':"Đang tải bài…"}</p></div>`;return}
+  const c=b.doc,sh=DB.show;
+  el.innerHTML=`<div class="gcol">${top}<h1>${esc(b.chu_de)}</h1>
+  ${b.tu?`${(b.on||[]).length?`<div class="panel"><h2>热身 · Ôn bài trước</h2><p class="small muted">Tự nói thành tiếng trước, rồi mở câu mẫu để so.</p>${dAsk(b.on,"o")}</div>`:""}
+  <div class="panel"><div class="row" style="justify-content:space-between"><h2>词语 · ${b.tu.length} từ mới</h2><button type="button" class="chip" data-dhide="1" aria-pressed="${DB.hide}">Che nghĩa</button></div>${dWords(b.tu)}<p class="small muted">Chạm vào một từ để nghe đọc${DB.hide?" và mở nghĩa":""}.</p></div>
+  <div class="panel"><h2>语法 · Ngữ pháp</h2>${b.ngu_phap.map(g=>`<div class="dg"><p class="form zh">${esc(g.t)}</p><p>${esc(g.y)}</p>${g.vd.map(dEx).join("")}</div>`).join("")}</div>
+  <div class="panel"><h2>${c.loai==="hoi-thoai"?"对话 · Hội thoại":"阅读 · Đọc hiểu"}</h2><p class="muted">${esc(c.ten)}</p><div class="chips"><button type="button" class="chip" data-dsh="py" aria-pressed="${!!sh.py}">Pinyin</button><button type="button" class="chip" data-dsh="vi" aria-pressed="${!!sh.vi}">Dịch nghĩa</button><button type="button" class="chip" data-dall="1">🔊 Nghe cả bài</button></div>
+  ${c.dong.map(l=>`<div class="gx"><div>${l[0]?`<p class="small muted zh">${esc(l[0])}</p>`:""}<p class="zh z">${esc(l[1])}</p>${sh.py?`<p class="p">${esc(l[2])}</p>`:""}${sh.vi?`<p class="muted">${esc(l[3])}</p>`:""}</div>${dSay(l[1])}</div>`).join("")}
+  ${(c.tu||[]).length?`<h3>Từ trong bài</h3>${dWords(c.tu)}`:""}</div>
+  <div class="panel"><h2>问答 · Hỏi đáp</h2>${dAsk(b.hoi,"h")}</div>
+  ${dRec(b.ngay).r?`<p class="note">Đã học xong bài này. Mở lại ôn lúc nào cũng được.</p>`:`<button class="btn" type="button" data-dend="1">Đã học xong bài này</button>`}`:""}
+  ${dQuiz(b)}</div>`;
+}
+function openDaily(id,quiz){
+  DB.id=id;DB.open={};DB.show={};DB.hide=false;DB.err="";renderDaily();window.scrollTo(0,0);
+  if(id){const go=()=>{const q=$("#dq");if(quiz&&q&&DB.id===id){q.scrollIntoView();window.scrollBy(0,-110)}};go();dFetch(id).then(go)}
+}
+function dPut(id,f){const r=S.daily[id]=Object.assign({},S.daily[id]);f(r);r.at=Date.now();const k=dayLog();S.days[k].gr=(S.days[k].gr||0)+1;lsSave();renderHome()}
+$("#daily").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const d=t.dataset,b=DB.les[DB.id];
+  if(d.d)openDaily(d.d);
+  else if(d.dback)openDaily(null);
+  else if(d.dre){DB.err="";renderDaily();dLoad()}
+  else if(d.dsay)say(d.dsay);
+  else if(d.dw){t.classList.add("open");say(d.dw)}
+  else if(d.dhide){DB.hide=!DB.hide;renderDaily()}
+  else if(d.dsh){DB.show[d.dsh]=!DB.show[d.dsh];renderDaily()}
+  else if(d.dall){const who=[];say(b.doc.dong.map(l=>{if(who.indexOf(l[0])<0)who.push(l[0]);return[l[0]?(who.indexOf(l[0])%2?"M":"F"):"N",l[1]]}))}
+  else if(d.dopen){DB.open[d.dopen]=1;renderDaily()}
+  else if(d.dend){dPut(DB.id,r=>{r.r=1});renderDaily();const q=$("#dq");if(q){q.scrollIntoView();window.scrollBy(0,-110)}}
+  else if(d.dq){
+    const n=b.quiz.length;
+    dPut(DB.id,r=>{const a=(r.q||"").split("");while(a.length<n)a.push("-");a[+d.dq]=d.k;r.q=a.join("");r.ok=b.quiz.filter((x,i)=>a[i]===x.dung).length});renderDaily()}
+  else if(d.dredo){S.daily[DB.id].q="";S.daily[DB.id].ok=0;lsSave();renderDaily();renderHome();$("#dq").scrollIntoView();window.scrollBy(0,-110)}
+});
+["dGo","dQuiz"].forEach(i=>$("#"+i).addEventListener("click",e=>{DB.want=[e.currentTarget.dataset.d,i==="dQuiz"];location.hash="bai-hang-ngay"}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)dLoad()});
+
 /* ========== Progress ========== */
 function renderProgress(){
   const cnt={new:0,lrn:0,rev:0,mas:0};V.forEach((_,i)=>cnt[status(String(i))]++);
@@ -2331,28 +2444,29 @@ $("#tReset").addEventListener("click",()=>{tRender();window.scrollTo({top:0})});
 
 /* ========== routing ========== */
 let view="hom-nay";
-const views=["hom-nay","the-tu","on-nhanh","gian-do","ngu-phap","thi-thu","tien-do"];
+const views=["hom-nay","the-tu","on-nhanh","gian-do","ngu-phap","bai-hang-ngay","thi-thu","tien-do"];
 function route(){
   const h=location.hash.slice(1);view=views.includes(h)?h:"hom-nay";
   views.forEach(v=>{$("#v-"+v).hidden=v!==view});
-  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(view==="on-nhanh"?"the-tu":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(view==="on-nhanh"?"the-tu":view==="bai-hang-ngay"?"hom-nay":view))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(view==="the-tu"){inSession=false;renderStudy()}
   if(view!=="the-tu")inSession=false;
   if(view==="on-nhanh"){K.on=false;K.set=null;renderQuick()}
   if(view==="gian-do"){const w=M.want;M.want=null;M.sel=null;openMind(w||null)}
   if(view==="ngu-phap"){const w=GR.want;GR.want=null;openGram(w||null)}
+  if(view==="bai-hang-ngay"){const w=DB.want;DB.want=null;openDaily(w?w[0]:null,w&&w[1])}
   if(view==="hom-nay")renderHome();
   if(view==="tien-do")renderProgress();
 }
 function renderAll(){renderHome();renderProgress();if(view==="the-tu"&&!inSession)renderStudy()}
 window.addEventListener("hashchange",route);
 /* báo khi điện thoại còn giữ bản cũ; tiến độ nằm trong localStorage nên tải lại không mất */
-const VER="2026-12-28.4";$("#ver").textContent="Phiên bản "+VER;
+const VER="2026-12-31.1";$("#ver").textContent="Phiên bản "+VER;
 let newVer=null;
 async function checkVer(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(/^[\w.-]{1,30}$/.test(v)&&v!==VER){newVer=v;$("#upd").hidden=false}}catch(e){}}
 $("#upd button").addEventListener("click",()=>{location.replace(location.pathname+"?v="+encodeURIComponent(newVer)+location.hash)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVer()});
-tRender();route();boot();checkVer();
+tRender();route();boot();checkVer();dLoad();
 }
 </script>
 </body></html>

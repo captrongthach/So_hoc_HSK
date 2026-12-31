@@ -1,0 +1,119 @@
+{
+ "ngay": "2026-12-27",
+ "chu_de": "Ôn lại: mua sắm và ăn uống",
+ "quiz": [
+  {
+   "c": "这件衣服太____了，我不买。",
+   "py": "Zhè jiàn yīfu tài ____ le, wǒ bù mǎi.",
+   "o": [
+    [
+     "便宜",
+     "piányi"
+    ],
+    [
+     "贵",
+     "guì"
+    ],
+    [
+     "饿",
+     "è"
+    ],
+    [
+     "渴",
+     "kě"
+    ]
+   ],
+   "dung": "B",
+   "gt": "贵 (guì, quý) là đắt. Áo đắt quá nên mới không mua; 便宜 là rẻ, ngược nghĩa."
+  },
+  {
+   "c": "我很渴，想喝____。",
+   "py": "Wǒ hěn kě, xiǎng hē ____.",
+   "o": [
+    [
+     "面包",
+     "miànbāo"
+    ],
+    [
+     "蛋糕",
+     "dàngāo"
+    ],
+    [
+     "饮料",
+     "yǐnliào"
+    ],
+    [
+     "西瓜",
+     "xīguā"
+    ]
+   ],
+   "dung": "C",
+   "gt": "喝 (hē) là uống, nên cần đồ uống 饮料. Ba từ còn lại đều đi với 吃 (chī, ăn)."
+  },
+  {
+   "c": "Câu nào dùng 又……又…… đúng?",
+   "py": "",
+   "o": [
+    [
+     "我又吃饭又看电视。"
+    ],
+    [
+     "这个西瓜又大又甜。"
+    ],
+    [
+     "我又如果便宜就买。"
+    ],
+    [
+     "这个又蛋糕又面包。"
+    ]
+   ],
+   "dung": "B",
+   "gt": "又……又…… thường nối hai tính chất: 又大又甜 là vừa to vừa ngọt. Hai việc làm cùng lúc như câu A thì dùng 一边……一边……."
+  },
+  {
+   "c": "“Nếu rẻ thì tôi mua.” nói thế nào?",
+   "py": "",
+   "o": [
+    [
+     "如果便宜，我就买。",
+     "Rúguǒ piányi, wǒ jiù mǎi."
+    ],
+    [
+     "便宜如果，就我买。"
+    ],
+    [
+     "如果我买，就便宜。"
+    ],
+    [
+     "我就便宜，如果买。"
+    ]
+   ],
+   "dung": "A",
+   "gt": "如果 đứng đầu vế điều kiện, 就 đứng sau chủ ngữ và trước động từ của vế kết quả."
+  },
+  {
+   "c": "苹果五块钱一斤，我买了两斤，____多少钱？",
+   "py": "Píngguǒ wǔ kuài qián yì jīn, wǒ mǎile liǎng jīn, ____ duōshao qián?",
+   "o": [
+    [
+     "一边",
+     "yìbiān"
+    ],
+    [
+     "一共",
+     "yígòng"
+    ],
+    [
+     "一点儿",
+     "yìdiǎnr"
+    ],
+    [
+     "一起",
+     "yìqǐ"
+    ]
+   ],
+   "dung": "B",
+   "gt": "一共 (nhất cộng) là tổng cộng. Hai cân, năm tệ một cân, nên 一共十块."
+  }
+ ]
+}

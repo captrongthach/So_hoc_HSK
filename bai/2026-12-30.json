@@ -1,0 +1,376 @@
+{
+ "ngay": "2026-12-30",
+ "chu_de": "Du lịch",
+ "on": [
+  {
+   "c": "Dùng 越来越 nói một câu về quán cà phê hoặc quán bia.",
+   "vi": "",
+   "mau": [
+    "来喝啤酒的人越来越多。",
+    "Lái hē píjiǔ de rén yuè lái yuè duō.",
+    "Người đến uống bia càng ngày càng đông."
+   ]
+  },
+  {
+   "c": "你喜欢什么味道的咖啡？苦的还是酸的？",
+   "vi": "Bạn thích cà phê vị gì? Đắng hay chua?",
+   "mau": [
+    "我喜欢有点儿酸的咖啡。",
+    "Wǒ xǐhuan yǒudiǎnr suān de kāfēi.",
+    "Tôi thích cà phê hơi chua."
+   ]
+  },
+  {
+   "c": "你今天早上的咖啡是在哪儿喝的？",
+   "vi": "Cà phê sáng nay bạn uống ở đâu?",
+   "mau": [
+    "我是在家喝的。",
+    "Wǒ shì zài jiā hē de.",
+    "Tôi uống ở nhà."
+   ]
+  }
+ ],
+ "tu": [
+  [
+   "护照",
+   "hùzhào",
+   "hộ chiếu",
+   "hộ chiếu"
+  ],
+  [
+   "签证",
+   "qiānzhèng",
+   "thiêm chứng",
+   "thị thực, visa"
+  ],
+  [
+   "机票",
+   "jīpiào",
+   "cơ phiếu",
+   "vé máy bay"
+  ],
+  [
+   "航班",
+   "hángbān",
+   "hàng ban",
+   "chuyến bay"
+  ],
+  [
+   "行李箱",
+   "xínglixiāng",
+   "hành lý sương",
+   "vali"
+  ],
+  [
+   "酒店",
+   "jiǔdiàn",
+   "tửu điếm",
+   "khách sạn"
+  ],
+  [
+   "订",
+   "dìng",
+   "đính",
+   "đặt (phòng, vé)"
+  ],
+  [
+   "导游",
+   "dǎoyóu",
+   "đạo du",
+   "hướng dẫn viên"
+  ],
+  [
+   "景点",
+   "jǐngdiǎn",
+   "cảnh điểm",
+   "điểm tham quan"
+  ],
+  [
+   "参观",
+   "cānguān",
+   "tham quan",
+   "tham quan"
+  ],
+  [
+   "拍照",
+   "pāi zhào",
+   "phách chiếu",
+   "chụp ảnh"
+  ],
+  [
+   "地图",
+   "dìtú",
+   "địa đồ",
+   "bản đồ"
+  ]
+ ],
+ "ngu_phap": [
+  {
+   "t": "Động từ + 过",
+   "y": "đã từng làm gì (phủ định: 没 + động từ + 过)",
+   "vd": [
+    [
+     "我去过青岛，没去过上海。",
+     "Wǒ qùguo Qīngdǎo, méi qùguo Shànghǎi.",
+     "Tôi từng đến Thanh Đảo, chưa đến Thượng Hải."
+    ]
+   ]
+  },
+  {
+   "t": "虽然……但是……",
+   "y": "tuy... nhưng...",
+   "vd": [
+    [
+     "虽然机票有点儿贵，但是我还是想去。",
+     "Suīrán jīpiào yǒudiǎnr guì, dànshì wǒ háishi xiǎng qù.",
+     "Tuy vé máy bay hơi đắt nhưng tôi vẫn muốn đi."
+    ]
+   ]
+  },
+  {
+   "t": "打算 + động từ",
+   "y": "dự định làm gì",
+   "vd": [
+    [
+     "我打算明年去中国参观啤酒厂。",
+     "Wǒ dǎsuàn míngnián qù Zhōngguó cānguān píjiǔchǎng.",
+     "Tôi dự định năm sau sang Trung Quốc tham quan nhà máy bia."
+    ]
+   ]
+  }
+ ],
+ "doc": {
+  "loai": "doc-hieu",
+  "ten": "Chuyến đi Thanh Đảo",
+  "dong": [
+   [
+    "",
+    "我打算明年夏天去青岛旅游。",
+    "Wǒ dǎsuàn míngnián xiàtiān qù Qīngdǎo lǚyóu.",
+    "Tôi dự định mùa hè năm sau đi du lịch Thanh Đảo."
+   ],
+   [
+    "",
+    "听说青岛的啤酒很有名，我想参观那儿的啤酒厂，学习他们是怎么做啤酒的。",
+    "Tīngshuō Qīngdǎo de píjiǔ hěn yǒumíng, wǒ xiǎng cānguān nàr de píjiǔchǎng, xuéxí tāmen shì zěnme zuò píjiǔ de.",
+    "Nghe nói bia Thanh Đảo rất nổi tiếng, tôi muốn tham quan nhà máy bia ở đó, học xem họ làm bia thế nào."
+   ],
+   [
+    "",
+    "我已经订了机票和酒店，可是还没办签证。",
+    "Wǒ yǐjīng dìngle jīpiào hé jiǔdiàn, kěshì hái méi bàn qiānzhèng.",
+    "Tôi đã đặt vé máy bay và khách sạn, nhưng chưa làm visa."
+   ],
+   [
+    "",
+    "虽然我的汉语不太好，但是我想自己去，不跟导游。",
+    "Suīrán wǒ de Hànyǔ bú tài hǎo, dànshì wǒ xiǎng zìjǐ qù, bù gēn dǎoyóu.",
+    "Tuy tiếng Trung của tôi không tốt lắm nhưng tôi muốn tự đi, không theo hướng dẫn viên."
+   ],
+   [
+    "",
+    "我会带地图，也会多拍照。",
+    "Wǒ huì dài dìtú, yě huì duō pāi zhào.",
+    "Tôi sẽ mang bản đồ, cũng sẽ chụp nhiều ảnh."
+   ],
+   [
+    "",
+    "我还没去过中国，所以很期待。",
+    "Wǒ hái méi qùguo Zhōngguó, suǒyǐ hěn qīdài.",
+    "Tôi chưa từng đến Trung Quốc nên rất mong chờ."
+   ]
+  ],
+  "tu": [
+   [
+    "啤酒厂",
+    "píjiǔchǎng",
+    "ti tửu xưởng",
+    "nhà máy bia"
+   ],
+   [
+    "有名",
+    "yǒumíng",
+    "hữu danh",
+    "nổi tiếng"
+   ],
+   [
+    "办",
+    "bàn",
+    "biện",
+    "làm (thủ tục)"
+   ],
+   [
+    "期待",
+    "qīdài",
+    "kỳ đãi",
+    "mong chờ"
+   ]
+  ]
+ },
+ "hoi": [
+  {
+   "c": "他打算什么时候去哪儿？",
+   "vi": "Người đó dự định khi nào đi đâu?",
+   "mau": [
+    "他打算明年夏天去青岛。",
+    "Tā dǎsuàn míngnián xiàtiān qù Qīngdǎo.",
+    "Người đó dự định mùa hè năm sau đi Thanh Đảo."
+   ]
+  },
+  {
+   "c": "他为什么想参观啤酒厂？",
+   "vi": "Vì sao người đó muốn tham quan nhà máy bia?",
+   "mau": [
+    "因为他想学习他们是怎么做啤酒的。",
+    "Yīnwèi tā xiǎng xuéxí tāmen shì zěnme zuò píjiǔ de.",
+    "Vì người đó muốn học xem họ làm bia thế nào."
+   ]
+  },
+  {
+   "c": "他订了什么？还有什么没办？",
+   "vi": "Người đó đã đặt gì? Còn gì chưa làm?",
+   "mau": [
+    "他订了机票和酒店，还没办签证。",
+    "Tā dìngle jīpiào hé jiǔdiàn, hái méi bàn qiānzhèng.",
+    "Người đó đã đặt vé máy bay và khách sạn, chưa làm visa."
+   ]
+  },
+  {
+   "c": "你去过中国吗？去过哪儿？",
+   "vi": "Bạn đã từng đến Trung Quốc chưa? Từng đến đâu?",
+   "mau": [
+    "我没去过中国，但是很想去。",
+    "Wǒ méi qùguo Zhōngguó, dànshì hěn xiǎng qù.",
+    "Tôi chưa từng đến Trung Quốc, nhưng rất muốn đi."
+   ]
+  },
+  {
+   "c": "用“虽然……但是……”说说你的一次旅游。",
+   "vi": "Kể về một chuyến du lịch của bạn.",
+   "mau": [
+    "虽然那天下雨，但是我们玩儿得很开心。",
+    "Suīrán nà tiān xià yǔ, dànshì wǒmen wánr de hěn kāixīn.",
+    "Tuy hôm đó trời mưa nhưng chúng tôi chơi rất vui."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "c": "出国旅游一定要带____。",
+   "py": "Chūguó lǚyóu yídìng yào dài ____.",
+   "o": [
+    [
+     "菜单",
+     "càidān"
+    ],
+    [
+     "护照",
+     "hùzhào"
+    ],
+    [
+     "闹钟",
+     "nàozhōng"
+    ],
+    [
+     "水泵",
+     "shuǐbèng"
+    ]
+   ],
+   "dung": "B",
+   "gt": "护照 đọc Hán Việt đúng là hộ chiếu. 出国 là ra nước ngoài."
+  },
+  {
+   "c": "我已经在网上____了酒店。",
+   "py": "Wǒ yǐjīng zài wǎngshang ____ le jiǔdiàn.",
+   "o": [
+    [
+     "订",
+     "dìng"
+    ],
+    [
+     "骑",
+     "qí"
+    ],
+    [
+     "拍",
+     "pāi"
+    ],
+    [
+     "扫",
+     "sǎo"
+    ]
+   ],
+   "dung": "A",
+   "gt": "订 (đính) là đặt trước: 订酒店, 订机票."
+  },
+  {
+   "c": "“Tôi chưa từng đến Bắc Kinh.” nói thế nào?",
+   "py": "",
+   "o": [
+    [
+     "我不去北京过。"
+    ],
+    [
+     "我去北京没过。"
+    ],
+    [
+     "我没去过北京。",
+     "Wǒ méi qùguo Běijīng."
+    ],
+    [
+     "我过没去北京。"
+    ]
+   ],
+   "dung": "C",
+   "gt": "Phủ định của động từ + 过 dùng 没, và 过 đứng ngay sau động từ."
+  },
+  {
+   "c": "虽然我的汉语不太好，____我想自己去。",
+   "py": "Suīrán wǒ de Hànyǔ bú tài hǎo, ____ wǒ xiǎng zìjǐ qù.",
+   "o": [
+    [
+     "所以",
+     "suǒyǐ"
+    ],
+    [
+     "而且",
+     "érqiě"
+    ],
+    [
+     "如果",
+     "rúguǒ"
+    ],
+    [
+     "但是",
+     "dànshì"
+    ]
+   ],
+   "dung": "D",
+   "gt": "虽然 đi thành cặp với 但是: tuy... nhưng..."
+  },
+  {
+   "c": "到了景点，我们一起____吧！",
+   "py": "Dàole jǐngdiǎn, wǒmen yìqǐ ____ ba!",
+   "o": [
+    [
+     "拍照",
+     "pāi zhào"
+    ],
+    [
+     "签证",
+     "qiānzhèng"
+    ],
+    [
+     "航班",
+     "hángbān"
+    ],
+    [
+     "地图",
+     "dìtú"
+    ]
+   ],
+   "dung": "A",
+   "gt": "Sau 一起 cần một hành động. 拍照 là chụp ảnh, ba từ còn lại là danh từ."
+  }
+ ]
+}
