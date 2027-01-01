@@ -235,5 +235,127 @@
     "Mưa càng lúc càng to."
    ]
   }
+ ],
+ "quiz": [
+  {
+   "c": "今天没有太阳，是____。",
+   "py": "Jīntiān méiyǒu tàiyáng, shì ____.",
+   "o": [
+    [
+     "晴天",
+     "qíngtiān"
+    ],
+    [
+     "阴天",
+     "yīntiān"
+    ],
+    [
+     "凉快",
+     "liángkuai"
+    ],
+    [
+     "钓鱼",
+     "diào yú"
+    ]
+   ],
+   "dung": "B",
+   "gt": "阴天 (âm thiên) là trời âm u, không có mặt trời. 晴天 (tình thiên) là trời nắng."
+  },
+  {
+   "c": "天气预报说明天会____，要多穿衣服。",
+   "py": "Tiānqì yùbào shuō míngtiān huì ____, yào duō chuān yīfu.",
+   "o": [
+    [
+     "爬山",
+     "pá shān"
+    ],
+    [
+     "散步",
+     "sàn bù"
+    ],
+    [
+     "爱好",
+     "àihào"
+    ],
+    [
+     "降温",
+     "jiàngwēn"
+    ]
+   ],
+   "dung": "D",
+   "gt": "降温 (giáng ôn) là trời trở lạnh, nên phải mặc nhiều áo."
+  },
+  {
+   "c": "我对做咖啡很____。",
+   "py": "Wǒ duì zuò kāfēi hěn ____.",
+   "o": [
+    [
+     "感兴趣",
+     "gǎn xìngqù"
+    ],
+    [
+     "暖和",
+     "nuǎnhuo"
+    ],
+    [
+     "温度",
+     "wēndù"
+    ],
+    [
+     "刮风",
+     "guā fēng"
+    ]
+   ],
+   "dung": "A",
+   "gt": "Khuôn 对……感兴趣: có hứng thú với.... 兴趣 đọc Hán Việt là hứng thú."
+  },
+  {
+   "c": "天气____冷，我____想喝热咖啡。",
+   "py": "Tiānqì ____ lěng, wǒ ____ xiǎng hē rè kāfēi.",
+   "o": [
+    [
+     "又……又……",
+     "yòu……yòu……"
+    ],
+    [
+     "先……然后……",
+     "xiān……ránhòu……"
+    ],
+    [
+     "越……越……",
+     "yuè……yuè……"
+    ],
+    [
+     "一边……一边……",
+     "yìbiān……yìbiān……"
+    ]
+   ],
+   "dung": "C",
+   "gt": "越……越…… là càng... càng...: trời càng lạnh, tôi càng muốn uống cà phê nóng."
+  },
+  {
+   "c": "外面____要下雨了，带上伞吧。",
+   "py": "Wàimiàn ____ yào xià yǔ le, dàishang sǎn ba.",
+   "o": [
+    [
+     "已经",
+     "yǐjīng"
+    ],
+    [
+     "好像",
+     "hǎoxiàng"
+    ],
+    [
+     "被",
+     "bèi"
+    ],
+    [
+     "把",
+     "bǎ"
+    ]
+   ],
+   "dung": "B",
+   "gt": "好像 (hảo tượng) là hình như: hình như sắp mưa, mang ô đi. 伞 sǎn là cái ô."
+  }
  ]
 }
