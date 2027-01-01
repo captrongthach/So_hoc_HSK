@@ -1,0 +1,262 @@
+{
+ "ngay": "2027-01-02",
+ "chu_de": "Ôn tập tuần",
+ "on": [
+  {
+   "c": "今天天气怎么样？你对什么运动感兴趣？",
+   "vi": "Hôm nay thời tiết thế nào? Bạn có hứng thú với môn thể thao nào?",
+   "mau": [
+    "今天是阴天，有点儿冷。我对爬山很感兴趣。",
+    "Jīntiān shì yīntiān, yǒudiǎnr lěng. Wǒ duì pá shān hěn gǎn xìngqù.",
+    "Hôm nay trời âm u, hơi lạnh. Tôi rất có hứng thú với leo núi."
+   ]
+  },
+  {
+   "c": "用「越……越……」说一句话。",
+   "vi": "Dùng 越……越…… nói một câu.",
+   "mau": [
+    "汉语越学越有意思。",
+    "Hànyǔ yuè xué yuè yǒu yìsi.",
+    "Tiếng Trung càng học càng thú vị."
+   ]
+  },
+  {
+   "c": "外面好像怎么了？",
+   "vi": "Dùng 好像 đoán thời tiết bên ngoài.",
+   "mau": [
+    "外面好像要刮风了。",
+    "Wàimiàn hǎoxiàng yào guā fēng le.",
+    "Bên ngoài hình như sắp nổi gió."
+   ]
+  }
+ ],
+ "tu": [
+  [
+   "闹钟",
+   "nàozhōng",
+   "náo chung",
+   "đồng hồ báo thức"
+  ],
+  [
+   "迟到",
+   "chídào",
+   "trì đáo",
+   "đến muộn"
+  ],
+  [
+   "检查",
+   "jiǎnchá",
+   "kiểm tra",
+   "kiểm tra"
+  ],
+  [
+   "推荐",
+   "tuījiàn",
+   "thôi tiến",
+   "giới thiệu, gợi ý"
+  ],
+  [
+   "味道",
+   "wèidào",
+   "vị đạo",
+   "hương vị"
+  ],
+  [
+   "打折",
+   "dǎzhé",
+   "đả chiết",
+   "giảm giá"
+  ],
+  [
+   "护照",
+   "hùzhào",
+   "hộ chiếu",
+   "hộ chiếu"
+  ],
+  [
+   "参观",
+   "cānguān",
+   "tham quan",
+   "tham quan"
+  ],
+  [
+   "故障",
+   "gùzhàng",
+   "cố chướng",
+   "sự cố, hỏng hóc"
+  ],
+  [
+   "保养",
+   "bǎoyǎng",
+   "bảo dưỡng",
+   "bảo dưỡng"
+  ],
+  [
+   "降温",
+   "jiàngwēn",
+   "giáng ôn",
+   "trời trở lạnh"
+  ],
+  [
+   "兴趣",
+   "xìngqù",
+   "hứng thú",
+   "hứng thú"
+  ]
+ ],
+ "ngu_phap": [
+  {
+   "t": "先……然后…… / 一……就……",
+   "y": "trước... sau đó... / hễ... là... (thứ Hai)",
+   "vd": [
+    [
+     "闹钟一响，我就起来，先刷牙，然后喝咖啡。",
+     "Nàozhōng yì xiǎng, wǒ jiù qǐlai, xiān shuā yá, ránhòu hē kāfēi.",
+     "Chuông vừa reo là tôi dậy, đánh răng trước rồi uống cà phê."
+    ]
+   ]
+  },
+  {
+   "t": "不但……而且…… / 是……的",
+   "y": "không những... mà còn... / nhấn mạnh cách thức, thời gian (thứ Ba)",
+   "vd": [
+    [
+     "这种啤酒不但好喝，而且是我们自己做的。",
+     "Zhè zhǒng píjiǔ búdàn hǎohē, érqiě shì wǒmen zìjǐ zuò de.",
+     "Loại bia này không những ngon mà còn do chúng tôi tự làm."
+    ]
+   ]
+  },
+  {
+   "t": "V+过 / 虽然……但是……",
+   "y": "đã từng / tuy... nhưng... (thứ Tư)",
+   "vd": [
+    [
+     "虽然我没去过中国，但是我打算明年去。",
+     "Suīrán wǒ méi qùguo Zhōngguó, dànshì wǒ dǎsuàn míngnián qù.",
+     "Tuy tôi chưa từng đến Trung Quốc nhưng năm sau tôi định đi."
+    ]
+   ]
+  },
+  {
+   "t": "把 / 被 / 只要……就……",
+   "y": "đưa tân ngữ lên trước / bị động / chỉ cần... là... (thứ Năm)",
+   "vd": [
+    [
+     "电机被烧坏了，我们把新电机安装好了。",
+     "Diànjī bèi shāohuài le, wǒmen bǎ xīn diànjī ānzhuāng hǎo le.",
+     "Động cơ bị cháy, chúng tôi đã lắp xong động cơ mới."
+    ]
+   ]
+  }
+ ],
+ "doc": {
+  "loai": "doc-hieu",
+  "ten": "Một tuần của tôi",
+  "dong": [
+   [
+    "",
+    "这个星期我很忙。",
+    "Zhège xīngqī wǒ hěn máng.",
+    "Tuần này tôi rất bận."
+   ],
+   [
+    "",
+    "星期一路上堵车，可是我没迟到。",
+    "Xīngqīyī lùshang dǔ chē, kěshì wǒ méi chídào.",
+    "Thứ Hai đường tắc, nhưng tôi không đến muộn."
+   ],
+   [
+    "",
+    "星期二朋友推荐我一家新咖啡馆，那儿的咖啡不但香，而且今天打折。",
+    "Xīngqī'èr péngyou tuījiàn wǒ yì jiā xīn kāfēiguǎn, nàr de kāfēi búdàn xiāng, érqiě jīntiān dǎzhé.",
+    "Thứ Ba bạn giới thiệu cho tôi một quán cà phê mới, cà phê ở đó không những thơm mà hôm đó còn giảm giá."
+   ],
+   [
+    "",
+    "星期三我订了去青岛的机票，打算参观那儿的啤酒厂。",
+    "Xīngqīsān wǒ dìngle qù Qīngdǎo de jīpiào, dǎsuàn cānguān nàr de píjiǔchǎng.",
+    "Thứ Tư tôi đặt vé máy bay đi Thanh Đảo, định tham quan nhà máy bia ở đó."
+   ],
+   [
+    "",
+    "星期四一台水泵出了故障，我们把它修好了。",
+    "Xīngqīsì yì tái shuǐbèng chūle gùzhàng, wǒmen bǎ tā xiūhǎo le.",
+    "Thứ Năm một máy bơm gặp sự cố, chúng tôi đã sửa xong."
+   ],
+   [
+    "",
+    "星期五是新年，天气很好，我去爬山了。",
+    "Xīngqīwǔ shì xīnnián, tiānqì hěn hǎo, wǒ qù pá shān le.",
+    "Thứ Sáu là năm mới, trời đẹp, tôi đi leo núi."
+   ],
+   [
+    "",
+    "虽然这个星期很累，但是我学了很多新词，汉语越学越有意思。",
+    "Suīrán zhège xīngqī hěn lèi, dànshì wǒ xuéle hěn duō xīn cí, Hànyǔ yuè xué yuè yǒu yìsi.",
+    "Tuy tuần này mệt nhưng tôi học được nhiều từ mới, tiếng Trung càng học càng thú vị."
+   ]
+  ],
+  "tu": [
+   [
+    "台",
+    "tái",
+    "đài",
+    "lượng từ cho máy móc"
+   ],
+   [
+    "有意思",
+    "yǒu yìsi",
+    "hữu ý tư",
+    "thú vị"
+   ]
+  ]
+ },
+ "hoi": [
+  {
+   "c": "星期一他迟到了吗？为什么？",
+   "vi": "Thứ Hai anh ấy có đến muộn không? Đường thế nào?",
+   "mau": [
+    "没有。虽然路上堵车，但是他没迟到。",
+    "Méiyǒu. Suīrán lùshang dǔ chē, dànshì tā méi chídào.",
+    "Không. Tuy đường tắc nhưng anh ấy không đến muộn."
+   ]
+  },
+  {
+   "c": "那家咖啡馆怎么样？",
+   "vi": "Quán cà phê đó thế nào? (dùng 不但……而且……)",
+   "mau": [
+    "那儿的咖啡不但香，而且打折。",
+    "Nàr de kāfēi búdàn xiāng, érqiě dǎzhé.",
+    "Cà phê ở đó không những thơm mà còn giảm giá."
+   ]
+  },
+  {
+   "c": "他打算去青岛做什么？",
+   "vi": "Anh ấy định đến Thanh Đảo làm gì?",
+   "mau": [
+    "他打算参观那儿的啤酒厂。",
+    "Tā dǎsuàn cānguān nàr de píjiǔchǎng.",
+    "Anh ấy định tham quan nhà máy bia ở đó."
+   ]
+  },
+  {
+   "c": "星期四发生了什么事？",
+   "vi": "Thứ Năm đã xảy ra chuyện gì? (dùng 把)",
+   "mau": [
+    "水泵出了故障，他们把它修好了。",
+    "Shuǐbèng chūle gùzhàng, tāmen bǎ tā xiūhǎo le.",
+    "Máy bơm gặp sự cố, họ đã sửa xong."
+   ]
+  },
+  {
+   "c": "说说你这个星期做了什么。",
+   "vi": "Kể tuần này của bạn (dùng ít nhất 2 mẫu câu trong tuần).",
+   "mau": [
+    "这个星期我先把工作做完，然后去参观了一个啤酒厂。",
+    "Zhège xīngqī wǒ xiān bǎ gōngzuò zuòwán, ránhòu qù cānguānle yí ge píjiǔchǎng.",
+    "Tuần này tôi làm xong việc trước, sau đó đi tham quan một nhà máy bia."
+   ]
+  }
+ ]
+}
