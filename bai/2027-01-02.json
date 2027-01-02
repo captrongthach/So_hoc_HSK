@@ -258,5 +258,127 @@
     "Tuần này tôi làm xong việc trước, sau đó đi tham quan một nhà máy bia."
    ]
   }
+ ],
+ "quiz": [
+  {
+   "c": "朋友给我____了一家新咖啡馆。",
+   "py": "Péngyou gěi wǒ ____ le yì jiā xīn kāfēiguǎn.",
+   "o": [
+    [
+     "推荐",
+     "tuījiàn"
+    ],
+    [
+     "保养",
+     "bǎoyǎng"
+    ],
+    [
+     "降温",
+     "jiàngwēn"
+    ],
+    [
+     "迟到",
+     "chídào"
+    ]
+   ],
+   "dung": "A",
+   "gt": "推荐 (thôi tiến) là giới thiệu, gợi ý."
+  },
+  {
+   "c": "这家店今天____，咖啡很便宜。",
+   "py": "Zhè jiā diàn jīntiān ____, kāfēi hěn piányi.",
+   "o": [
+    [
+     "故障",
+     "gùzhàng"
+    ],
+    [
+     "护照",
+     "hùzhào"
+    ],
+    [
+     "打折",
+     "dǎzhé"
+    ],
+    [
+     "兴趣",
+     "xìngqù"
+    ]
+   ],
+   "dung": "C",
+   "gt": "打折 (đả chiết) là giảm giá, nên cà phê rẻ."
+  },
+  {
+   "c": "我没去____中国。",
+   "py": "Wǒ méi qù ____ Zhōngguó.",
+   "o": [
+    [
+     "了",
+     "le"
+    ],
+    [
+     "着",
+     "zhe"
+    ],
+    [
+     "的",
+     "de"
+    ],
+    [
+     "过",
+     "guo"
+    ]
+   ],
+   "dung": "D",
+   "gt": "没 + V + 过: chưa từng làm gì. 我没去过中国 là tôi chưa từng đến Trung Quốc."
+  },
+  {
+   "c": "水泵出了故障，我们____它修好了。",
+   "py": "Shuǐbèng chūle gùzhàng, wǒmen ____ tā xiūhǎo le.",
+   "o": [
+    [
+     "被",
+     "bèi"
+    ],
+    [
+     "把",
+     "bǎ"
+    ],
+    [
+     "就",
+     "jiù"
+    ],
+    [
+     "先",
+     "xiān"
+    ]
+   ],
+   "dung": "B",
+   "gt": "Câu 把: 我们 + 把 + 它 + 修好了. 被 dùng cho câu bị động nên không hợp."
+  },
+  {
+   "c": "虽然这个星期很累，____我很开心。",
+   "py": "Suīrán zhège xīngqī hěn lèi, ____ wǒ hěn kāixīn.",
+   "o": [
+    [
+     "而且",
+     "érqiě"
+    ],
+    [
+     "然后",
+     "ránhòu"
+    ],
+    [
+     "就",
+     "jiù"
+    ],
+    [
+     "但是",
+     "dànshì"
+    ]
+   ],
+   "dung": "D",
+   "gt": "Khuôn 虽然……但是……: tuy... nhưng...."
+  }
  ]
 }
